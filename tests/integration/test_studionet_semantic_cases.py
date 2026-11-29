@@ -10,8 +10,12 @@ from gltest.assertions import tx_execution_succeeded
 @pytest.mark.parametrize(('passage', 'relationship_date', 'decision'), [
     ('We spoke together on the same conference panel and expressly had no supervisory relationship.',
      '2026-05-01', 'NO_CONFLICT'),
-    ("Six months before the round I set the applicant's project goals, approved their work, and signed their performance assessment.",
-     '2026-05-23', 'CONFLICT'),
+    ("On 2026-05-23 I set the applicant's project goals, approved their work, and signed their performance assessment.",
+     '2024-11-22', 'CONFLICT'),
+    ("On 2026-11-24 I set the applicant's project goals, approved their work, and signed their performance assessment.",
+     '2026-05-23', 'INSUFFICIENT'),
+    ("I set the applicant's project goals and signed their assessment. I filed this disclosure on 2026-05-23.",
+     '2026-05-23', 'INSUFFICIENT'),
     ('We worked together.', '', 'INSUFFICIENT'),
 ])
 def test_semantic_case_is_independently_ruled_on_studionet(passage, relationship_date, decision):
@@ -32,6 +36,11 @@ def test_semantic_case_is_independently_ruled_on_studionet(passage, relationship
     latest = case['rulings'][-1]
     assert latest['policyClause'] == case['policyClause']
     assert latest['evidenceVersion'] == 1
+    if decision == 'CONFLICT':
+        assert latest['relationshipDate'] == '2026-05-23'
+        assert latest['relationshipDate'] in latest['disclosurePassage']
+    elif decision == 'INSUFFICIENT':
+        assert latest['relationshipDate'] == ''
     if decision != 'INSUFFICIENT':
         assert latest['disclosurePassage'] in passage
         assert latest['relationship']

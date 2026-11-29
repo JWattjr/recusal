@@ -178,7 +178,8 @@ function renderLive(snapshot = null) {
   const conflict = featuredCase?.decision === 'CONFLICT';
   const insuff = !featuredCase || ['INSUFFICIENT', ''].includes(featuredCase.decision) && featuredCase.status !== 'RESOLVED';
   $('policyText').textContent = featuredCase?.policyClause || state.policy;
-  $('disclosureText').textContent = featuredCase?.passage ? `“${featuredCase.passage}”` : 'No disclosure case has been opened yet.';
+  const disclosure = ruling?.disclosurePassage || featuredCase?.passage;
+  $('disclosureText').textContent = disclosure ? `“${disclosure}”` : 'No disclosure case has been opened yet.';
   $('relationshipText').textContent = featuredCase?.relationship || 'A validator finding will appear here after adjudication.';
   $('explanationText').textContent = featuredCase?.explanation || 'The contract read is current; no ruling is recorded for this assignment yet.';
   $('evidenceVersion').textContent = `Evidence v${featuredCase?.evidenceVersion || 1}`;
@@ -260,7 +261,7 @@ function updateWalletPrompt() {
   if (address === contractState.steward) {
     if (contractState.phase === 'SETUP') prompt.textContent = 'Next for the steward: freeze the seven-wallet map, then open assignments.';
     else if (contractState.phase === 'CHALLENGES') prompt.textContent = 'Next for the steward: review open cases, then open the ballot after the frozen cutoff and case recovery rules allow it.';
-    else if (contractState.phase === 'VOTING') prompt.textContent = 'Next for the steward: finalize each application after its votes are recorded.';
+    else if (contractState.phase === 'VOTING') prompt.textContent = 'Finalize each application after every occupied seat has voted.';
     else prompt.textContent = 'Round finalized. Inspect the current roster and recorded contract reads below.';
     return;
   }

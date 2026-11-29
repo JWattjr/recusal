@@ -63,5 +63,16 @@ if live.get('finalRound', {}).get('phase') == 'FINALIZED':
 wallet_path = ROOT / 'deploy/wallet-path.json'
 if wallet_path.is_file():
     config['walletPathProof'] = json.loads(wallet_path.read_text(encoding='utf-8'))
+steward_review = ROOT / 'deploy/steward-review.json'
+if steward_review.is_file():
+    review = json.loads(steward_review.read_text(encoding='utf-8'))
+    assert review['network'] == 'studionet' and review['chainId'] == 61999
+    config.update({
+        'contractAddress': review['contractAddress'],
+        'explorerUrl': review['explorerUrl'],
+        'walletNames': {review['wallets'][role]: name for role, name in NAMES.items()},
+        'recordedReceipts': review['receipts'],
+        'recordedRound': review['recordedRound'],
+    })
 (ROOT / 'frontend/config.json').write_text(json.dumps(config, indent=2) + '\n', encoding='utf-8')
-print('config written with', len(receipts), 'receipts for', address)
+print('config written with', len(config['recordedReceipts']), 'receipts for', config['contractAddress'])

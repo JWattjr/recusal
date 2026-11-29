@@ -7,6 +7,7 @@ import pytest
 
 POLICY_PANEL = 'We spoke together on a public conference panel and expressly had no supervisory relationship.'
 POLICY_WORK = "Six months before this round I set the applicant's project goals, approved their work, and signed their performance assessment."
+DATED_WORK = "On {}, I set the applicant's project goals, approved their work, and signed their performance assessment."
 POLICY_VAGUE = 'We worked together on a project, but the disclosure gives no further detail.'
 REVIEWER = '0x1111111111111111111111111111111111111111'
 ALT_ONE = '0x4444444444444444444444444444444444444444'
@@ -21,11 +22,11 @@ def deploy_open(direct_vm, direct_deploy):
     return contract
 
 
-def mock_ruling(direct_vm, decision, passage, relationship, explanation):
+def mock_ruling(direct_vm, decision, passage, relationship, explanation, date=''):
     direct_vm.mock_llm(
         'RECUSAL_POLICY_ADJUDICATION',
         json.dumps({'decision': decision, 'passage': passage,
-                    'relationship': relationship, 'explanation': explanation}),
+                    'relationship': relationship, 'explanation': explanation, 'relationshipDate': date}),
     )
 
 
@@ -71,10 +72,11 @@ def test_public_event_keeps_seat_and_records_explainable_ruling(direct_vm, direc
 
 def test_conflict_replaces_only_application_a_and_scoped_vote_proof(direct_vm, direct_deploy):
     contract = deploy_open(direct_vm, direct_deploy)
-    case_id = open_case(contract, 'A', POLICY_WORK, '2026-05-23')
-    mock_ruling(direct_vm, 'CONFLICT', POLICY_WORK,
+    passage = DATED_WORK.format('2026-05-23')
+    case_id = open_case(contract, 'A', passage, '2024-11-22')
+    mock_ruling(direct_vm, 'CONFLICT', passage,
                 'The reviewer set goals, approved work, and signed the applicant performance assessment.',
-                'Those acts establish direct supervision under the clause.')
+                'Those acts establish direct supervision under the clause.', '2026-05-23')
     contract.adjudicate(case_id)
 
     state = get_round(contract)
@@ -83,6 +85,8 @@ def test_conflict_replaces_only_application_a_and_scoped_vote_proof(direct_vm, d
     assert json.loads(contract.get_case(case_id))['decision'] == 'CONFLICT'
 
     case = json.loads(contract.get_case(case_id))
+    assert case['relationshipDate'] == '2026-05-23'
+    assert case['rulings'][0]['disclosurePassage'] == passage
     warp_seconds(direct_vm, case['challengeCutoff'] + 1)
     contract.open_ballot()
     with direct_vm.prank(REVIEWER):
@@ -97,6 +101,11 @@ def test_conflict_replaces_only_application_a_and_scoped_vote_proof(direct_vm, d
             contract.vote('B', 0, 0)
     with direct_vm.prank('0x2222222222222222222222222222222222222222'):
         contract.vote('A', 1, 1)
+    with direct_vm.expect_revert('all occupied seats must vote before finalization'):
+        contract.finalize('A')
+    assert get_round(contract)['applications']['A']['result'] == 'VOTING'
+    with direct_vm.prank('0x3333333333333333333333333333333333333333'):
+        contract.vote('A', 2, 0)
     contract.finalize('A')
     with direct_vm.prank('0x2222222222222222222222222222222222222222'):
         with direct_vm.expect_revert('this application ballot is finalized'):
@@ -115,7 +124,7 @@ def test_missing_date_is_insufficient_then_one_clarification_can_resolve(direct_
     case_id = open_case(contract, 'A', POLICY_WORK, '')
     mock_ruling(direct_vm, 'CONFLICT', POLICY_WORK,
                 'The reviewer set goals, approved work, and signed the applicant performance assessment.',
-                'The conduct is direct supervision.')
+                'The conduct is direct supervision.', '2026-05-23')
     contract.adjudicate(case_id)
 
     case = json.loads(contract.get_case(case_id))
@@ -125,14 +134,16 @@ def test_missing_date_is_insufficient_then_one_clarification_can_resolve(direct_
 
     with pytest.raises(Exception):
         open_case(contract, 'A', POLICY_WORK, '2026-05-23')
-    contract.clarify(case_id, POLICY_WORK, '2026-05-23')
+    passage = DATED_WORK.format('2026-05-23')
+    contract.clarify(case_id, passage, '2024-11-22')
     clarified = json.loads(contract.get_case(case_id))
     assert clarified['openedAt'] == case['openedAt']
     assert clarified['challengeCutoff'] == case['challengeCutoff']
     assert clarified['resolutionDeadline'] == case['resolutionDeadline']
-    mock_ruling(direct_vm, 'CONFLICT', POLICY_WORK,
+    direct_vm.clear_mocks()
+    mock_ruling(direct_vm, 'CONFLICT', passage,
                 'The reviewer set goals, approved work, and signed the applicant performance assessment.',
-                'The conduct is direct supervision.')
+                'The conduct is direct supervision.', '2026-05-23')
     contract.adjudicate(case_id)
     case = json.loads(contract.get_case(case_id))
     assert case['evidenceVersion'] == 2
@@ -218,6 +229,10 @@ def test_per_case_windows_are_fixed_and_expired_seats_become_vacant(direct_vm, d
     assert state['applications']['A']['vacancies'][0] is True
     assert state['applications']['A']['holds'][0] is False
     assert state['phase'] == 'VOTING'
+    with direct_vm.prank('0x3333333333333333333333333333333333333333'):
+        contract.vote('A', 2, 1)
+    contract.finalize('A')
+    assert get_round(contract)['applications']['A']['result'] == 'YES'
     with direct_vm.expect_revert('case is not ready for adjudication'):
         contract.adjudicate(case_id)
 
@@ -237,39 +252,47 @@ def test_ballot_cannot_open_before_challenge_cutoff(direct_vm, direct_deploy):
     contract.open_ballot()
 
 
-def test_supported_date_boundary_is_inclusive(direct_vm, direct_deploy):
+@pytest.mark.parametrize(('date', 'expected'), [
+    ('2024-11-22', 'NO_CONFLICT'),
+    ('2024-11-23', 'CONFLICT'),
+    ('2026-11-23', 'CONFLICT'),
+    ('2026-11-24', 'INSUFFICIENT'),
+    ('2026-02-30', 'INSUFFICIENT'),
+])
+def test_cited_date_controls_ruling_even_with_override(direct_vm, direct_deploy, date, expected):
     contract = deploy_open(direct_vm, direct_deploy)
-    case_id = open_case(contract, 'A', POLICY_WORK, '2024-11-23')
-    mock_ruling(direct_vm, 'CONFLICT', POLICY_WORK,
+    passage = DATED_WORK.format(date)
+    case_id = open_case(contract, 'A', passage, '2026-05-23')
+    mock_ruling(direct_vm, 'CONFLICT', passage,
                 'The reviewer set goals, approved work, and signed the applicant performance assessment.',
-                'The conduct is direct supervision.')
-    contract.adjudicate(case_id)
-    assert json.loads(contract.get_case(case_id))['decision'] == 'CONFLICT'
-
-
-def test_conduct_outside_the_24_month_window_is_not_a_conflict(direct_vm, direct_deploy):
-    contract = deploy_open(direct_vm, direct_deploy)
-    case_id = open_case(contract, 'A', POLICY_WORK, '2024-11-22')
-    mock_ruling(direct_vm, 'CONFLICT', POLICY_WORK,
-                'The reviewer set goals, approved work, and signed the applicant performance assessment.',
-                'The conduct establishes direct supervision.')
+                'The conduct establishes direct supervision.', date)
     contract.adjudicate(case_id)
     case = json.loads(contract.get_case(case_id))
-    assert case['decision'] == 'NO_CONFLICT'
-    assert 'before the frozen 24-month window' in case['explanation']
+    assert case['decision'] == expected
+    assert case['relationshipDate'] == ('' if expected == 'INSUFFICIENT' else date)
+
+
+def test_date_elsewhere_in_disclosure_does_not_support_the_citation(direct_vm, direct_deploy):
+    contract = deploy_open(direct_vm, direct_deploy)
+    passage = 'This disclosure was filed on 2026-05-23. ' + POLICY_WORK
+    case_id = open_case(contract, 'A', passage, '2026-05-23')
+    mock_ruling(direct_vm, 'CONFLICT', POLICY_WORK, 'The reviewer approved the work.',
+                'The relationship was supervisory.', '2026-05-23')
+    contract.adjudicate(case_id)
+    case = json.loads(contract.get_case(case_id))
+    assert case['decision'] == 'INSUFFICIENT'
+    assert case['rulings'][0]['disclosurePassage'] == POLICY_WORK
 
 
 def test_alternate_exhaustion_leaves_an_explicit_vacancy(direct_vm, direct_deploy):
     contract = deploy_open(direct_vm, direct_deploy)
-    for seat, passage, relationship_date in [
-        (0, POLICY_WORK, '2026-05-23'),
-        (1, POLICY_WORK, '2026-05-23'),
-        (2, POLICY_WORK, '2026-05-23'),
-    ]:
+    relationship_date = '2026-05-23'
+    passage = DATED_WORK.format(relationship_date)
+    for seat in range(3):
         case_id = contract.open_case('A', seat, passage, relationship_date)
         mock_ruling(direct_vm, 'CONFLICT', passage,
                     'The reviewer directly supervised the applicant work and signed the assessment.',
-                    'The conduct is direct supervision within the frozen window.')
+                    'The conduct is direct supervision within the frozen window.', relationship_date)
         contract.adjudicate(case_id)
 
     app = get_round(contract)['applications']['A']

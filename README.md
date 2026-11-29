@@ -13,9 +13,9 @@ All names, applications and disclosures are fictional. The policy is a demo poli
 ## What it does
 
 - A fictional round has two applications, three voting seats each, and two ordered alternates. One reviewer sits on both applications.
-- A named participant can open one case per assignment version. Validators read the disclosure against the frozen clause and return `CONFLICT`, `NO_CONFLICT` or `INSUFFICIENT`, with an exact quoted passage, the relationship found and a reason. Code does the date test.
+- A named participant can open one case per assignment version. Validators independently check the conduct and its date against the frozen clause and cite the relevant disclosure. Code uses the explicit `YYYY-MM-DD` date tied to the conduct. A separate date claim is kept for the audit record. Missing, unsupported, and future dates leave otherwise disqualifying conduct `INSUFFICIENT`.
 - `CONFLICT` removes the reviewer from that application only and promotes the first eligible alternate. `INSUFFICIENT` allows exactly one clarification. An unresolved case expires into a vacancy at its fixed deadline; a stalled judgment never locks the round.
-- Opening the ballot freezes the eligible seats. One vote per occupied seat, from that seat's current wallet, and a stale or recused wallet is rejected on-chain.
+- Opening the ballot freezes the eligible seats. Each occupied seat can vote once through its frozen wallet. Every occupied seat must vote before its application can finalize. Vacancies do not count toward the tally.
 
 ## Review the live proof
 
@@ -67,7 +67,7 @@ The app harness runs the existing controls and SDK with an injected EIP-1193 tes
 ## Files to inspect first
 
 - `contracts/recusal.py`: `adjudicate`, `close_expired`, `open_ballot` and `vote` hold the invariants. Check that a stale or recused wallet cannot enter the tally: `vote` requires `app['ballot'][seat] == sender`, and the ballot is frozen from the roster at the phase change.
-- `tests/direct/`: authorization, deadline boundaries, duplicate challenges, alternate exhaustion, one vote per seat.
+- `tests/direct/`: authorization, deadline boundaries, duplicate challenges, alternate exhaustion, one vote per seat, premature finalization, and date overrides.
 - `scripts/live_run.py`: the resumable live proof.
 
 ## Limits

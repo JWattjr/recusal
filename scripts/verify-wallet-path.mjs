@@ -8,7 +8,7 @@ import { studionet } from 'genlayer-js/chains';
 // Execute the shipped app and its SDK with an injected test wallet.
 // Keys stay in this local process and only signed StudioNet envelopes leave it.
 const keys = JSON.parse(await readFile('.test-wallets.json', 'utf8'));
-const journal = 'deploy/receipts/wallet-path-run.json';
+const journal = 'deploy/receipts/wallet-path-v2-run.json';
 const run = JSON.parse(await readFile(journal, 'utf8'));
 const { contract } = run;
 assert.equal(keys.chainId, 61999);
@@ -101,12 +101,13 @@ async function read(method, args = []) {
   const result = await sdk.readContract({ address: contract, functionName: method, args });
   return typeof result === 'string' ? JSON.parse(result) : result;
 }
-async function tx(label, signer, method, args = [], expected = 'Execution succeeded') {
+async function tx(label, signer, method, args = [], rejection = '') {
   role = signer;
   action = label;
+  const expected = rejection ? /^Execution rejected/ : /^Execution succeeded$/;
   if (run.outcomes[label]?.status === 'FINALIZED') {
-    assert.match(run.outcomes[label].executionOutcome,
-      typeof expected === 'string' ? new RegExp(`^${expected}$`) : expected, label);
+    assert.match(run.outcomes[label].executionOutcome, expected, label);
+    if (rejection) assert.ok(run.outcomes[label].reason.includes(rejection), label);
     return;
   }
   const hash = run.transactions[label];
@@ -127,11 +128,12 @@ async function tx(label, signer, method, args = [], expected = 'Execution succee
         element('actionApplication').value = args[0];
         element('actionSeat').value = String(args[1] ?? 0);
       }
-      if (method === 'open_case') {
-        element('actionPassage').value = args[2];
-        element('actionDate').value = args[3];
+      if (method === 'open_case' || method === 'clarify') {
+        const passageIndex = method === 'open_case' ? 2 : 1;
+        element('actionPassage').value = args[passageIndex];
+        element('actionDate').value = args[passageIndex + 1];
       }
-      if (method === 'adjudicate' || method === 'close_expired') element('actionCaseId').value = args[0];
+      if (['adjudicate', 'clarify', 'close_expired'].includes(method)) element('actionCaseId').value = args[0];
       context.actionButton = method === 'vote' ? (args[2] ? 'vote_yes' : 'vote_no') : method;
       submitted = await vm.runInContext('actionFor(actionButton)', context);
     }
@@ -148,8 +150,8 @@ async function tx(label, signer, method, args = [], expected = 'Execution succee
     ? Buffer.from(leader.result, 'base64').subarray(1).toString('utf8') : '';
   run.outcomes[label] = { status: result.status, executionOutcome, reason };
   await save();
-  assert.match(executionOutcome, typeof expected === 'string' ? new RegExp(`^${expected}$`) : expected, label);
-  if (expected instanceof RegExp) assert.match(reason, /wallet is not eligible for this frozen seat/, label);
+  assert.match(executionOutcome, expected, label);
+  if (rejection) assert.ok(reason.includes(rejection), label);
   console.log(label, result.status, executionOutcome, reason);
 }
 
@@ -158,13 +160,25 @@ const walletMap = ['reviewer', 'reviewer_two', 'reviewer_three', 'alternate_one'
 await tx('wallet-map', 'steward', 'configure_wallets', walletMap);
 await tx('assignments', 'steward', 'open_assignments');
 await tx('conflict-case', 'applicant_a', 'open_case', ['A', 0,
-  "On 2026-05-23 I directly supervised the applicant's project work, approving it and signing their performance assessment.", '2026-05-23']);
+  "On 2026-05-23 I set the applicant's project goals, approved their work and signed their performance assessment.", '2024-11-22']);
 await tx('timeout-case', 'applicant_b', 'open_case', ['B', 2,
-  'We worked together last year but the disclosure gives no further details about our roles.', '']);
+  "I set the applicant's project goals, approved their work and signed their performance assessment. This disclosure was filed on 2026-05-23.", '2026-05-23']);
 await tx('conflict-ruling', 'steward', 'adjudicate', ['1']);
+await tx('unsupported-date-ruling', 'steward', 'adjudicate', ['2']);
+const unsupported = await read('get_case', ['2']);
+assert.equal(unsupported.decision, 'INSUFFICIENT');
+assert.equal(unsupported.relationshipDate, '');
+await tx('future-date-clarification', 'applicant_b', 'clarify', ['2',
+  "On 2026-11-24 I set the applicant's project goals, approved their work and signed their performance assessment.", '2026-05-23']);
+await tx('future-date-ruling', 'steward', 'adjudicate', ['2']);
 const ruling = await read('get_case', ['1']);
 const timeout = await read('get_case', ['2']);
 assert.equal(ruling.decision, 'CONFLICT');
+assert.equal(ruling.claimedRelationshipDate, '2024-11-22');
+assert.equal(ruling.relationshipDate, '2026-05-23');
+assert.equal(timeout.decision, 'INSUFFICIENT');
+assert.equal(timeout.relationshipDate, '');
+assert.equal(timeout.rulings.at(-1).citedRelationshipDate, '2026-11-24');
 assert.equal(timeout.challengeCutoff - timeout.openedAt, 1800);
 assert.equal(timeout.resolutionDeadline - timeout.challengeCutoff, 1800);
 const until = (timeout.resolutionDeadline + 5) * 1000;
@@ -178,9 +192,14 @@ const ballot = await read('get_round');
 assert.equal(ballot.applications.A.ballot[0].toLowerCase(), accounts.alternate_one.address.toLowerCase());
 assert.equal(ballot.applications.B.ballot[0].toLowerCase(), accounts.reviewer.address.toLowerCase());
 assert.equal(ballot.applications.B.ballot[2], '');
-await tx('rejected-A', 'reviewer', 'vote', ['A', 0, 1], /^Execution rejected/);
+await tx('rejected-A', 'reviewer', 'vote', ['A', 0, 1], 'wallet is not eligible for this frozen seat');
 await tx('accepted-B', 'reviewer', 'vote', ['B', 0, 1]);
 await tx('accepted-A', 'alternate_one', 'vote', ['A', 0, 1]);
+await tx('premature-finalization', 'steward', 'finalize', ['A'], 'all occupied seats must vote before finalization');
+assert.equal((await read('get_round')).applications.A.result, 'VOTING');
+await tx('accepted-A-seat-two', 'reviewer_two', 'vote', ['A', 1, 1]);
+await tx('accepted-A-seat-three', 'reviewer_three', 'vote', ['A', 2, 0]);
+await tx('accepted-B-seat-two', 'reviewer_two', 'vote', ['B', 1, 1]);
 await tx('finalize-A', 'steward', 'finalize', ['A']);
 await tx('finalize-B', 'steward', 'finalize', ['B']);
 const final = await read('get_round');

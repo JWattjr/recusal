@@ -141,7 +141,7 @@ def read(method, args=None):
 
 CASES = [
     ('supervision', 'A', 0, 'applicant_a',
-     "Six months before the round I set the applicant's project goals, approved their work, and signed their performance assessment.",
+     "On 2026-05-23 I set the applicant's project goals, approved their work, and signed their performance assessment.",
      '2026-05-23'),
     ('panel', 'A', 1, 'steward',
      'We spoke together on the same conference panel and expressly had no supervisory relationship.',
@@ -168,7 +168,7 @@ def deploy_if_needed(label):
 
 def prepare_wallet_path():
     global LIVE, STATE
-    LIVE = ROOT / 'deploy/receipts/wallet-path-run.json'
+    LIVE = ROOT / 'deploy/receipts/wallet-path-v2-run.json'
     LIVE.parent.mkdir(parents=True, exist_ok=True)
     if LIVE.exists():
         STATE = json.loads(LIVE.read_text(encoding='utf-8'))

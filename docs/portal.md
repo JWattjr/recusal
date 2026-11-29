@@ -1,5 +1,15 @@
 # GenLayer Portal submission fields (not submitted)
 
+## Steward follow-up
+
+The corrected contract requires all occupied seats in the frozen ballot to vote before finalization. Vacancies are excluded. Validators independently verify the date tied to the relationship in the cited disclosure. A separate date claim cannot override the citation. Missing, unsupported, and future dates leave otherwise disqualifying conduct `INSUFFICIENT`.
+
+- GenLayer Explorer Contract evidence for the correction on StudioNet. [Corrected contract](https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B)
+- Finalized deployment receipt. [StudioNet transaction](https://explorer-studio.genlayer.com/tx/0x6175a1af64b09c1534e19546fa6ef71ab7f698ffa57e5e95b9f1f7537cb1529e)
+- Regression checks for premature finalization and date overrides. [Direct tests](../tests/direct/test_recusal.py) · [StudioNet app-path checks](../scripts/verify-wallet-path.mjs)
+
+## Original submission
+
 ## Contribution type
 Projects
 
