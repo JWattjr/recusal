@@ -6,6 +6,8 @@ The corrected contract requires all occupied seats in the frozen ballot to vote 
 
 - GenLayer Explorer Contract evidence for the correction on StudioNet. [Corrected contract](https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B)
 - Finalized deployment receipt. [StudioNet transaction](https://explorer-studio.genlayer.com/tx/0x6175a1af64b09c1534e19546fa6ef71ab7f698ffa57e5e95b9f1f7537cb1529e)
+- The cited date controlled the ruling despite a different date claim. [StudioNet conflict ruling](https://explorer-studio.genlayer.com/tx/0xac3f4398c6abf56b8610557dea49cf329bfb7b7b06dc9463902f477bc2139cb6)
+- A filing date unrelated to the conduct and a date after the frozen reference date each produced `INSUFFICIENT`. [Unsupported date receipt](https://explorer-studio.genlayer.com/tx/0x511675c0f8400338832de94cba8563f0527e3d8e1a3d2d023458447b48b27ac9) · [Future date receipt](https://explorer-studio.genlayer.com/tx/0xeaab7dac4eab7da3b1aeebcce88949a47aec26a80b770205f7e46782d6310011)
 - Regression checks for premature finalization and date overrides. [Direct tests](../tests/direct/test_recusal.py) · [StudioNet app-path checks](../scripts/verify-wallet-path.mjs)
 
 ## Original submission

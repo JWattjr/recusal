@@ -9,6 +9,8 @@ C = s['contract']
 E = 'https://explorer-studio.genlayer.com'
 wallet_path = ROOT / 'deploy/wallet-path.json'
 wallet_proof = json.loads(wallet_path.read_text(encoding='utf-8')) if wallet_path.is_file() else None
+correction_path = ROOT / 'deploy/steward-review.json'
+correction = json.loads(correction_path.read_text(encoding='utf-8')) if correction_path.is_file() else None
 
 
 def tx(key):
@@ -103,8 +105,6 @@ Two receipts are expected failures by design (the rejected votes). One (case 4, 
 - Mocked-LLM direct tests prove contract transitions; the live run proves validator agreement on these four disclosures only.
 - One operator controls all demo wallets.
 '''
-(ROOT / 'docs/PROOF_MANIFEST.md').write_text(manifest, encoding='utf-8')
-
 desc = ("Recusal answers one question for a grants panel: when a disclosed relationship is challenged, may that reviewer still decide that application? "
         "GenLayer validators read the disclosure against a frozen demo policy and rule CONFLICT, NO_CONFLICT or INSUFFICIENT, citing the exact passage and the conduct it shows. "
         "Contract code then handles the 24-month date test, promotes the next alternate for that application only, and freezes the ballot. "
@@ -165,5 +165,76 @@ Add each deployment in the Contract links section and as its own **GenLayer Expl
 
 Proof manifest: docs/PROOF_MANIFEST.md. Description length: {len(desc)} of 1000 characters.
 '''
+if correction:
+    proof = {item['id']: item for item in correction['receipts']}
+
+    def corrected_tx(key):
+        return f"{E}/tx/{proof[key]['hash']}"
+
+    results = '\n'.join(
+        f"| {item['action']} | [{item['hash']}]({corrected_tx(item['id'])}) | {item['status']} | {item['executionOutcome']} |"
+        for item in correction['receipts']
+    )
+    manifest = f'''# Proof manifest
+
+## Corrected Recusal deployment
+
+[GenLayer Explorer Contract]({correction['explorerUrl']}) on StudioNet, chain 61999.
+
+The live app controls and GenLayer SDK submitted this round using an injected EIP-1193 provider and gitignored test keys. A submitted date claim differed from the cited relationship date. The ruling used the cited date. An unrelated filing date and a date after the frozen reference date both produced `INSUFFICIENT` on B, which expired into a vacant seat. Before all occupied seats voted, StudioNet rejected `finalize('A')`. A and B then both finalized YES after every occupied seat voted.
+
+| Action | Transaction | Status | Execution outcome |
+|---|---|---|---|
+{results}
+
+[Direct regression checks](../tests/direct/test_recusal.py) · [StudioNet app-path checks](../scripts/verify-wallet-path.mjs)
+
+## Original submission evidence
+
+''' + manifest.removeprefix('# Proof manifest\n\n')
+    desc = ('Recusal gives a grants panel a public record of an application-specific conflict ruling. GenLayer validators independently check the conduct and its explicit date against a frozen policy, citing the disclosure. '
+            'Code applies the 24-month date window and keeps unsupported or future dates INSUFFICIENT. A confirmed conflict promotes an alternate only on the challenged application. '
+            'The frozen ballot rejects the former reviewer on A while permitting the same wallet to vote on B. Unresolved seats can expire into a vacancy. Every occupied seat must vote before finalization. All people and disclosures are fictional.')
+    outcome = ('The disclosed date controls the A ruling despite a different date claim. The former reviewer is rejected on A and votes on B. The alternate votes on A. '
+               'An unsupported date and a future date both leave B’s challenged seat INSUFFICIENT until it expires into a vacancy. Early finalization of A is rejected. After every occupied seat votes, A and B finalize YES.')
+    assert len(desc) <= 1000 and len(outcome) <= 500
+    portal = f'''# Recusal Portal revision
+
+## Description
+
+{desc}
+
+## Website and demo
+
+- [Inspect this ruling](https://recusal.vercel.app/#featured-ruling)
+- [Original demo video](https://www.youtube.com/watch?v=kssoLo0jmxc)
+
+## Reviewer steps
+
+1. Open the live ruling without a wallet. Compare the quoted disclosure and policy with the before-and-after roster on A.
+2. Open the three featured vote receipts. The former reviewer is rejected on A and votes on B. The alternate votes on A.
+3. Open the evidence ledger and check the unsupported-date ruling, future-date ruling, and premature-finalization rejection. Compare them with the final A and B results.
+
+## Expected outcome
+
+{outcome}
+
+## Evidence entries
+
+Use the direct address as a separate **GenLayer Explorer Contract** entry on the corrected submission.
+
+| Type | Label | Link |
+|---|---|---|
+| GenLayer Explorer Contract | Corrected Recusal on StudioNet | [Contract]({correction['explorerUrl']}) |
+| GitHub Repository | Source | [JWattjr/recusal](https://github.com/JWattjr/recusal) |
+| URL | Regression checks | [Direct tests](https://github.com/JWattjr/recusal/blob/main/tests/direct/test_recusal.py) |
+| Transaction | Premature finalization rejected | [Receipt]({corrected_tx('premature-finalization')}) |
+| Transaction | Date claim overridden by the cited date | [Receipt]({corrected_tx('conflict-ruling')}) |
+| Transaction | Unrelated date treated as insufficient | [Receipt]({corrected_tx('unsupported-date-ruling')}) |
+| Transaction | Future date treated as insufficient | [Receipt]({corrected_tx('future-date-ruling')}) |
+| URL | Complete transaction ledger | [Proof manifest](https://github.com/JWattjr/recusal/blob/main/docs/PROOF_MANIFEST.md) |
+'''
+
+(ROOT / 'docs/PROOF_MANIFEST.md').write_text(manifest, encoding='utf-8')
 (ROOT / 'docs/portal.md').write_text(portal, encoding='utf-8')
 print('docs written', len(desc), len(outcome))
