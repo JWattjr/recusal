@@ -1,5 +1,38 @@
 # Proof manifest
 
+## Corrected Recusal deployment
+
+[GenLayer Explorer Contract](https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B) on StudioNet, chain 61999.
+
+The live app controls and GenLayer SDK submitted this round using an injected EIP-1193 provider and gitignored test keys. A submitted date claim differed from the cited relationship date. The ruling used the cited date. An unrelated filing date and a date after the frozen reference date both produced `INSUFFICIENT` on B, which expired into a vacant seat. Before all occupied seats voted, StudioNet rejected `finalize('A')`. A and B then both finalized YES after every occupied seat voted.
+
+| Action | Transaction | Status | Execution outcome |
+|---|---|---|---|
+| Deploy wallet path verification contract | [0x6175a1af64b09c1534e19546fa6ef71ab7f698ffa57e5e95b9f1f7537cb1529e](https://explorer-studio.genlayer.com/tx/0x6175a1af64b09c1534e19546fa6ef71ab7f698ffa57e5e95b9f1f7537cb1529e) | FINALIZED | Execution succeeded |
+| Freeze wallet map | [0x723df1cc17dab591e1bcf0d14aff4a07db74515d249db9f0daf9189931476120](https://explorer-studio.genlayer.com/tx/0x723df1cc17dab591e1bcf0d14aff4a07db74515d249db9f0daf9189931476120) | FINALIZED | Execution succeeded |
+| Open assignments | [0xfe4c0021ddffc081fd07b0cf8e85cbc7b54da2d456db452388ff46c6e75f4299](https://explorer-studio.genlayer.com/tx/0xfe4c0021ddffc081fd07b0cf8e85cbc7b54da2d456db452388ff46c6e75f4299) | FINALIZED | Execution succeeded |
+| Open A disclosure | [0xa98fe2e7e798c9911efd38a08c0dafecf1b1b1b0544a35a3cabd9dcbd405a3c0](https://explorer-studio.genlayer.com/tx/0xa98fe2e7e798c9911efd38a08c0dafecf1b1b1b0544a35a3cabd9dcbd405a3c0) | FINALIZED | Execution succeeded |
+| Open unresolved B disclosure | [0xb177eb93941903e9a1b6c8ac3f23336594a248a36a0fd12efe67ca7d7a0c7d8a](https://explorer-studio.genlayer.com/tx/0xb177eb93941903e9a1b6c8ac3f23336594a248a36a0fd12efe67ca7d7a0c7d8a) | FINALIZED | Execution succeeded |
+| Record A conflict ruling | [0xac3f4398c6abf56b8610557dea49cf329bfb7b7b06dc9463902f477bc2139cb6](https://explorer-studio.genlayer.com/tx/0xac3f4398c6abf56b8610557dea49cf329bfb7b7b06dc9463902f477bc2139cb6) | FINALIZED | Execution succeeded |
+| Record INSUFFICIENT for an unsupported date claim | [0x511675c0f8400338832de94cba8563f0527e3d8e1a3d2d023458447b48b27ac9](https://explorer-studio.genlayer.com/tx/0x511675c0f8400338832de94cba8563f0527e3d8e1a3d2d023458447b48b27ac9) | FINALIZED | Execution succeeded |
+| Clarify B with a date after the frozen reference date | [0x631a929ff20a92bcdc6ebafb9f2de2ac10fc4d64ee0c11beacee33f56b85e1e2](https://explorer-studio.genlayer.com/tx/0x631a929ff20a92bcdc6ebafb9f2de2ac10fc4d64ee0c11beacee33f56b85e1e2) | FINALIZED | Execution succeeded |
+| Record INSUFFICIENT for the future date | [0xeaab7dac4eab7da3b1aeebcce88949a47aec26a80b770205f7e46782d6310011](https://explorer-studio.genlayer.com/tx/0xeaab7dac4eab7da3b1aeebcce88949a47aec26a80b770205f7e46782d6310011) | FINALIZED | Execution succeeded |
+| Close expired B seat as a vacancy | [0x2c913a8ccd058878a9c1e30fd5c3def6624365ddcb728577df72367680b41cba](https://explorer-studio.genlayer.com/tx/0x2c913a8ccd058878a9c1e30fd5c3def6624365ddcb728577df72367680b41cba) | FINALIZED | Execution succeeded |
+| Freeze the ballot | [0xff8c5b3c120130b9d21278e596ce6ad29a2e356ecc3724bae29381878e88f2a8](https://explorer-studio.genlayer.com/tx/0xff8c5b3c120130b9d21278e596ce6ad29a2e356ecc3724bae29381878e88f2a8) | FINALIZED | Execution succeeded |
+| Former reviewer vote on A | [0xb4c50e57309807ca898fd3bb52b41f503a6eee707549d2469d8131d4eb65b065](https://explorer-studio.genlayer.com/tx/0xb4c50e57309807ca898fd3bb52b41f503a6eee707549d2469d8131d4eb65b065) | FINALIZED | Execution rejected: wallet is not eligible for this frozen seat |
+| Shared reviewer vote on B | [0x90adf8216d8876330e4b6008dd2f36b9350a0e9224f24d5b99d72e72040f17a3](https://explorer-studio.genlayer.com/tx/0x90adf8216d8876330e4b6008dd2f36b9350a0e9224f24d5b99d72e72040f17a3) | FINALIZED | Execution succeeded |
+| Alternate vote on A | [0x04524c52612e433a02e998b66e353956466dacb7510e58aac986081546419143](https://explorer-studio.genlayer.com/tx/0x04524c52612e433a02e998b66e353956466dacb7510e58aac986081546419143) | FINALIZED | Execution succeeded |
+| Reject premature finalization of A | [0xc63f2d5c18740b42fda473d7fe7fa5c00ce8bb97523213c07f46d130eb0ea6c6](https://explorer-studio.genlayer.com/tx/0xc63f2d5c18740b42fda473d7fe7fa5c00ce8bb97523213c07f46d130eb0ea6c6) | FINALIZED | Execution rejected: all occupied seats must vote before finalization |
+| Reviewer two vote on A | [0x752f494b6d3de0aea6324abed919c5096ad534330998479918da60e4bd68d068](https://explorer-studio.genlayer.com/tx/0x752f494b6d3de0aea6324abed919c5096ad534330998479918da60e4bd68d068) | FINALIZED | Execution succeeded |
+| Reviewer three vote on A | [0x7081c6e6e4b0d9e6d2a86f23fbfa30733a81bb3208e5bae26a43d4e73aa62472](https://explorer-studio.genlayer.com/tx/0x7081c6e6e4b0d9e6d2a86f23fbfa30733a81bb3208e5bae26a43d4e73aa62472) | FINALIZED | Execution succeeded |
+| Reviewer two vote on B | [0x89f98c212c7868a2e11c37161447970ecf4f31b0f8fb8f400315854d1d60a42c](https://explorer-studio.genlayer.com/tx/0x89f98c212c7868a2e11c37161447970ecf4f31b0f8fb8f400315854d1d60a42c) | FINALIZED | Execution succeeded |
+| Finalize A | [0x29d62a522f4c5ebeb68f43dfac333d81a4c7b0d810478ada62d6a6eedf989678](https://explorer-studio.genlayer.com/tx/0x29d62a522f4c5ebeb68f43dfac333d81a4c7b0d810478ada62d6a6eedf989678) | FINALIZED | Execution succeeded |
+| Finalize B | [0x196458119dbd7c1b7ae8a2d57947bc4c561a16765b35336740e253e115a6e9be](https://explorer-studio.genlayer.com/tx/0x196458119dbd7c1b7ae8a2d57947bc4c561a16765b35336740e253e115a6e9be) | FINALIZED | Execution succeeded |
+
+[Direct regression checks](../tests/direct/test_recusal.py) · [StudioNet app-path checks](../scripts/verify-wallet-path.mjs)
+
+## Original submission evidence
+
 **Status: live on StudioNet (chain 61999). Every case below ran through consensus; nothing here is simulated.** Recorded by `scripts/live_run.py` (state in `deploy/live.json`), signed by gitignored test keys, never by a person's wallet.
 
 ## Contract

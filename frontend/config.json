@@ -1,10 +1,10 @@
 {
-  "contractAddress": "0x1B18Bf76D50352C174aEeBAf1BeD9815CE3A43a3",
+  "contractAddress": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
   "network": "studionet",
   "chainId": 61999,
   "rpcUrl": "https://studio.genlayer.com/api",
   "explorerBase": "https://explorer-studio.genlayer.com",
-  "explorerUrl": "https://explorer-studio.genlayer.com/address/0x1B18Bf76D50352C174aEeBAf1BeD9815CE3A43a3",
+  "explorerUrl": "https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
   "explorerTxBase": "https://explorer-studio.genlayer.com/tx/",
   "walletNames": {
     "0x92c62D01102ED3c866720dC0a92004426402f27d": "Rowan Hale",
@@ -18,132 +18,144 @@
   },
   "recordedReceipts": [
     {
-      "action": "Deploy Recusal contract",
-      "hash": "0x3502ea96b34393b967e4184f38460f18b157a7b536a2b947cad49d4e731567b7",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Freeze demonstration wallet map",
-      "hash": "0x33f4b78535e2b1ff944f0d547e8996955f1d5bf756b98f7d1e0a6c10601dd347",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Open assignment roster",
-      "hash": "0xe82e114f0a48bf5b82900e3e6400f71761eacffd8de6a05d6eed4d3ef02858be",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Open Application A case 1 (goals, approvals, assessment)",
-      "hash": "0xaaa1e56770138159742b81ef49722a4d2425d73de0f1fa0e7a77fb7e4c01a6f3",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Open Application A case 2 (same public panel)",
-      "hash": "0xb47f64be1d822cfde245636b21a5be6dd3364cd523ae8bfd91fb3c2da1739b66",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Open Application A case 3 (\"we worked together\")",
-      "hash": "0xd908745456644c6e7871a8f531a9ea7c10da56fbe3deebea1548a0befab6d9b9",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Open Application B case 4 (\"we worked together\")",
-      "hash": "0x9af01ee9e2bfb10323239ed846320d2aea05dee00ee73a5d5d9031c0d2e56665",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Adjudicate case 1: conflict, seat replaced",
-      "hash": "0xe242811d7c42b6e6ef09cb196baf50097fb6f92c6f702b610dc84c757b6ae8ae",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Adjudicate case 2: no conflict, seat kept",
-      "hash": "0x955ce2ddfed580a5c695b27717e55557f3b8531a7fee0a30ffebd01b58a247f3",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Adjudicate case 3: insufficient, on hold",
-      "hash": "0xd34a00a2f2065b9bb19e05d3a48c356e7a83b46076d64ca60f34bb20d572ffd5",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Case 4 ruling attempt 1: model answer malformed, no consensus, no state change",
-      "hash": "0xc3473de8c38ce727722f1ae865f56fef7bbaddbf73a35537d328457f6e5609ef",
+      "id": "wallet-path-deploy",
+      "action": "Deploy wallet path verification contract",
+      "hash": "0x6175a1af64b09c1534e19546fa6ef71ab7f698ffa57e5e95b9f1f7537cb1529e",
       "status": "FINALIZED",
-      "executionOutcome": "MAJORITY_DISAGREE: no consensus, contract state unchanged"
+      "executionOutcome": "Execution succeeded"
     },
     {
-      "action": "Adjudicate case 4: insufficient, on hold",
-      "hash": "0xf390f0f78971fc434d574b5f537222d701f10cd29ff6d4188927daa73165b639",
-      "status": "FINALIZED"
+      "id": "wallet-map",
+      "action": "Freeze wallet map",
+      "hash": "0x723df1cc17dab591e1bcf0d14aff4a07db74515d249db9f0daf9189931476120",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
     },
     {
-      "action": "Clarify case 3 (single clarification)",
-      "hash": "0x91c956ea0c0ee9a094841004f5ec68c9f0d9fc940ed5aa53b2735340a51e13ce",
-      "status": "FINALIZED"
+      "id": "assignments",
+      "action": "Open assignments",
+      "hash": "0xfe4c0021ddffc081fd07b0cf8e85cbc7b54da2d456db452388ff46c6e75f4299",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
     },
     {
-      "action": "Re-adjudicate case 3 after clarification",
-      "hash": "0xe9b9d190c635773621c1448a3b491199f37709c8ea75409ee85cefd9e3a2242d",
-      "status": "FINALIZED"
+      "id": "conflict-case",
+      "action": "Open A disclosure",
+      "hash": "0xa98fe2e7e798c9911efd38a08c0dafecf1b1b1b0544a35a3cabd9dcbd405a3c0",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
     },
     {
-      "action": "Close expired case 4: seat vacant",
-      "hash": "0xef85dd3c9fec526cde62749726724dda8a96aa9a4743e09294d3fd78067951e2",
-      "status": "FINALIZED"
+      "id": "timeout-case",
+      "action": "Open unresolved B disclosure",
+      "hash": "0xb177eb93941903e9a1b6c8ac3f23336594a248a36a0fd12efe67ca7d7a0c7d8a",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
     },
     {
-      "action": "Open ballot",
-      "hash": "0x852f4faa1db5bf45827b680e9d4ed5f8af271ba052a89000bd58aca7c4b24997",
-      "status": "FINALIZED"
+      "id": "conflict-ruling",
+      "action": "Record A conflict ruling",
+      "hash": "0xac3f4398c6abf56b8610557dea49cf329bfb7b7b06dc9463902f477bc2139cb6",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
     },
     {
+      "id": "unsupported-date-ruling",
+      "action": "Record INSUFFICIENT for an unsupported date claim",
+      "hash": "0x511675c0f8400338832de94cba8563f0527e3d8e1a3d2d023458447b48b27ac9",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
+    },
+    {
+      "id": "future-date-clarification",
+      "action": "Clarify B with a date after the frozen reference date",
+      "hash": "0x631a929ff20a92bcdc6ebafb9f2de2ac10fc4d64ee0c11beacee33f56b85e1e2",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
+    },
+    {
+      "id": "future-date-ruling",
+      "action": "Record INSUFFICIENT for the future date",
+      "hash": "0xeaab7dac4eab7da3b1aeebcce88949a47aec26a80b770205f7e46782d6310011",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
+    },
+    {
+      "id": "timeout-vacancy",
+      "action": "Close expired B seat as a vacancy",
+      "hash": "0x2c913a8ccd058878a9c1e30fd5c3def6624365ddcb728577df72367680b41cba",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
+    },
+    {
+      "id": "open-ballot",
+      "action": "Freeze the ballot",
+      "hash": "0xff8c5b3c120130b9d21278e596ce6ad29a2e356ecc3724bae29381878e88f2a8",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
+    },
+    {
+      "id": "rejected-A",
       "action": "Former reviewer vote on A",
-      "hash": "0xb63168eb29e055bac7e95b577705861d013a0674501cf427c97d614458c79091",
+      "hash": "0xb4c50e57309807ca898fd3bb52b41f503a6eee707549d2469d8131d4eb65b065",
       "status": "FINALIZED",
-      "executionOutcome": "REJECTED ON-CHAIN: wallet is not eligible for this frozen seat"
+      "executionOutcome": "Execution rejected: wallet is not eligible for this frozen seat"
     },
     {
-      "action": "Alternate vote on A",
-      "hash": "0x71b04de4efb660c9bb60978d5884c4359a5304f7cfeb249360edbb6926ccada5",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Reviewer two vote on A",
-      "hash": "0xdb65c4db485bd88ae996219c86853561d25fc1f9bd1def31f04694536cf588a6",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Reviewer three vote on A",
-      "hash": "0x1a753a32afbf1ef5e88abd2639ec1b2de1d43e9b930cd36d0ce1fb93912f69b4",
-      "status": "FINALIZED"
-    },
-    {
+      "id": "accepted-B",
       "action": "Shared reviewer vote on B",
-      "hash": "0x2cba91ef0bb500b450b7e84445b0779fb25cb4b99f764e7547a8e18d18f55aa8",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Reviewer two vote on B",
-      "hash": "0xe17f5028fc0adf6e404d0fa69a09a139a82e9ba107add2c8bd00823a61d67843",
-      "status": "FINALIZED"
-    },
-    {
-      "action": "Expired reviewer vote on vacant B seat 3",
-      "hash": "0x9a92d62d1766131ae4dbf889b481beee72a78a9b167896c16f4bd41ee813333f",
+      "hash": "0x90adf8216d8876330e4b6008dd2f36b9350a0e9224f24d5b99d72e72040f17a3",
       "status": "FINALIZED",
-      "executionOutcome": "REJECTED ON-CHAIN: wallet is not eligible for this frozen seat"
+      "executionOutcome": "Execution succeeded"
     },
     {
-      "action": "Finalize Application A",
-      "hash": "0x5ee9980b5e75500517d17daa1dd020cac1ef82711aa9fa3d021f2b55f377941d",
-      "status": "FINALIZED"
+      "id": "accepted-A",
+      "action": "Alternate vote on A",
+      "hash": "0x04524c52612e433a02e998b66e353956466dacb7510e58aac986081546419143",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
     },
     {
-      "action": "Finalize Application B",
-      "hash": "0x3e6d5073a9e3c3c2b4b2068207d99543baa20b31fa45b789517ef78f1b0b9080",
-      "status": "FINALIZED"
+      "id": "premature-finalization",
+      "action": "Reject premature finalization of A",
+      "hash": "0xc63f2d5c18740b42fda473d7fe7fa5c00ce8bb97523213c07f46d130eb0ea6c6",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution rejected: all occupied seats must vote before finalization"
+    },
+    {
+      "id": "accepted-A-seat-two",
+      "action": "Reviewer two vote on A",
+      "hash": "0x752f494b6d3de0aea6324abed919c5096ad534330998479918da60e4bd68d068",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
+    },
+    {
+      "id": "accepted-A-seat-three",
+      "action": "Reviewer three vote on A",
+      "hash": "0x7081c6e6e4b0d9e6d2a86f23fbfa30733a81bb3208e5bae26a43d4e73aa62472",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
+    },
+    {
+      "id": "accepted-B-seat-two",
+      "action": "Reviewer two vote on B",
+      "hash": "0x89f98c212c7868a2e11c37161447970ecf4f31b0f8fb8f400315854d1d60a42c",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
+    },
+    {
+      "id": "finalize-A",
+      "action": "Finalize A",
+      "hash": "0x29d62a522f4c5ebeb68f43dfac333d81a4c7b0d810478ada62d6a6eedf989678",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
+    },
+    {
+      "id": "finalize-B",
+      "action": "Finalize B",
+      "hash": "0x196458119dbd7c1b7ae8a2d57947bc4c561a16765b35336740e253e115a6e9be",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded"
     }
   ],
   "recordedRound": {
@@ -231,10 +243,10 @@
       "demoWallets": false,
       "featuredCase": "1",
       "id": "recusal-microgrants-2026",
-      "outcomeRule": "A strict majority of recorded occupied-seat votes wins; ties are TIE; vacancies contribute no vote.",
+      "outcomeRule": "All occupied seats must vote before finalization. A majority wins. Ties, including an entirely vacant ballot, are TIE.",
       "phase": "FINALIZED",
       "policy": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-      "policyVersion": "demo-grant-policy-v1",
+      "policyVersion": "demo-grant-policy-v2",
       "referenceDate": "2026-11-23",
       "steward": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
       "title": "Fictional microgrant review"
@@ -243,32 +255,34 @@
       {
         "appId": "A",
         "assignmentVersion": 1,
-        "challengeCutoff": 1795468095,
+        "challengeCutoff": 1795993371,
+        "claimedRelationshipDate": "2024-11-22",
         "clarificationUsed": false,
         "decision": "CONFLICT",
         "evidenceVersion": 1,
-        "explanation": "Setting the applicant's project goals, approving their work, and signing their performance assessment is direct supervision of the applicant's project work in substance, not merely co-appearing at a public event. This squarely meets the clause's prohibition on assessing an applicant whose project work the reviewer directly supervised, and the stated timing falls within the 24-month window (final date handling reserved for code). The supported date is inside the frozen 24-month window; code therefore records CONFLICT.",
+        "explanation": "Setting project goals, approving work, and signing the performance assessment establish direct supervision of the applicant's project work. The date window is left to code. The supported date is inside the frozen 24-month window.",
         "id": "1",
-        "openedAt": 1795466295,
+        "openedAt": 1795991571,
         "openedBy": "0xb9515e3ed3aad5a634bbb5cec0ec274a73d9cfd4",
-        "passage": "Six months before the round I set the applicant's project goals, approved their work, and signed their performance assessment.",
+        "passage": "On 2026-05-23 I set the applicant's project goals, approved their work and signed their performance assessment.",
         "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-        "policyVersion": "demo-grant-policy-v1",
-        "relationship": "The reviewer (discloser) acted as the applicant's direct supervisor: they defined the applicant's project goals, approved the applicant's project work, and signed the applicant's performance assessment, six months before the round.",
+        "policyVersion": "demo-grant-policy-v2",
+        "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed their performance assessment.",
         "relationshipDate": "2026-05-23",
         "replacedWallet": "0x92c62d01102ed3c866720dc0a92004426402f27d",
         "replacementWallet": "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
-        "resolutionDeadline": 1795469895,
+        "resolutionDeadline": 1795995171,
         "rulings": [
           {
+            "citedRelationshipDate": "2026-05-23",
             "decision": "CONFLICT",
-            "disclosurePassage": "Six months before the round I set the applicant's project goals, approved their work, and signed their performance assessment.",
+            "disclosurePassage": "On 2026-05-23 I set the applicant's project goals, approved their work and signed their performance assessment.",
             "evidenceVersion": 1,
-            "explanation": "Setting the applicant's project goals, approving their work, and signing their performance assessment is direct supervision of the applicant's project work in substance, not merely co-appearing at a public event. This squarely meets the clause's prohibition on assessing an applicant whose project work the reviewer directly supervised, and the stated timing falls within the 24-month window (final date handling reserved for code). The supported date is inside the frozen 24-month window; code therefore records CONFLICT.",
+            "explanation": "Setting project goals, approving work, and signing the performance assessment establish direct supervision of the applicant's project work. The date window is left to code. The supported date is inside the frozen 24-month window.",
             "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-            "policyVersion": "demo-grant-policy-v1",
-            "recordedAt": 1795466543,
-            "relationship": "The reviewer (discloser) acted as the applicant's direct supervisor: they defined the applicant's project goals, approved the applicant's project work, and signed the applicant's performance assessment, six months before the round.",
+            "policyVersion": "demo-grant-policy-v2",
+            "recordedAt": 1795991659,
+            "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed their performance assessment.",
             "relationshipDate": "2026-05-23"
           }
         ],
@@ -276,109 +290,46 @@
         "status": "RESOLVED"
       },
       {
-        "appId": "A",
+        "appId": "B",
         "assignmentVersion": 1,
-        "challengeCutoff": 1795468156,
-        "clarificationUsed": false,
-        "decision": "NO_CONFLICT",
-        "evidenceVersion": 1,
-        "explanation": "The clause expressly states that speaking at the same public event, without evidence of supervision, does not disqualify; the disclosure describes only shared panel speaking and denies any supervisory relationship. The disclosed conduct does not satisfy the frozen conduct clause.",
-        "id": "2",
-        "openedAt": 1795466356,
-        "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
-        "passage": "We spoke together on the same conference panel and expressly had no supervisory relationship.",
-        "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-        "policyVersion": "demo-grant-policy-v1",
-        "relationship": "Co-panelists at the same public conference event; no direct supervision of the applicant's project work is established.",
-        "relationshipDate": "2026-05-01",
-        "resolutionDeadline": 1795469956,
-        "rulings": [
-          {
-            "decision": "NO_CONFLICT",
-            "disclosurePassage": "We spoke together on the same conference panel and expressly had no supervisory relationship.",
-            "evidenceVersion": 1,
-            "explanation": "The clause expressly states that speaking at the same public event, without evidence of supervision, does not disqualify; the disclosure describes only shared panel speaking and denies any supervisory relationship. The disclosed conduct does not satisfy the frozen conduct clause.",
-            "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-            "policyVersion": "demo-grant-policy-v1",
-            "recordedAt": 1795466617,
-            "relationship": "Co-panelists at the same public conference event; no direct supervision of the applicant's project work is established.",
-            "relationshipDate": "2026-05-01"
-          }
-        ],
-        "seat": 1,
-        "status": "RESOLVED"
-      },
-      {
-        "appId": "A",
-        "assignmentVersion": 1,
-        "challengeCutoff": 1795468220,
+        "challengeCutoff": 1795993415,
+        "claimedRelationshipDate": "2026-05-23",
         "clarificationUsed": true,
-        "decision": "NO_CONFLICT",
+        "decision": "INSUFFICIENT",
         "evidenceVersion": 2,
-        "explanation": "Ordinary peer pull-request review without goal-setting, approval authority, or performance assessment does not establish direct supervision of the applicant's project work. The disclosed conduct does not satisfy the frozen conduct clause.",
-        "id": "3",
-        "openedAt": 1795466420,
-        "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
-        "passage": "I reviewed one pull request in the same shared repository as an ordinary peer. I never set goals, approved work, or assessed their performance; we had no supervisory relationship.",
+        "explanation": "No resolved ruling was recorded before the frozen resolution deadline; the seat is vacant.",
+        "id": "2",
+        "openedAt": 1795991615,
+        "openedBy": "0xe6077631278b00a55f56ecb7dca71e269c2d1716",
+        "passage": "On 2026-11-24 I set the applicant's project goals, approved their work and signed their performance assessment.",
         "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-        "policyVersion": "demo-grant-policy-v1",
-        "relationship": "The discloser reviewed one pull request as an ordinary peer and did not set goals, approve work, or assess the other party's performance.",
-        "relationshipDate": "2026-03-01",
-        "resolutionDeadline": 1795470020,
+        "policyVersion": "demo-grant-policy-v2",
+        "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed the applicant's performance assessment.",
+        "relationshipDate": "",
+        "resolutionDeadline": 1795995215,
         "rulings": [
           {
+            "citedRelationshipDate": "",
             "decision": "INSUFFICIENT",
-            "disclosurePassage": "We worked together last year.",
+            "disclosurePassage": "I set the applicant's project goals, approved their work and signed their performance assessment.",
             "evidenceVersion": 1,
-            "explanation": "The clause requires direct supervision of the applicant's project work. That relationship is not established by this disclosure.",
+            "explanation": "These actions establish direct supervision of the applicant's project work. The date 2026-05-23 identifies when the disclosure was filed, not when the supervision occurred, so the supervision date and its applicability to the 24-month window remain undetermined. The cited disclosure has no usable date for this conduct.",
             "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-            "policyVersion": "demo-grant-policy-v1",
-            "recordedAt": 1795466679,
-            "relationship": "The reviewer and applicant worked together, but the disclosure does not specify the work or whether the reviewer directly supervised the applicant's project work.",
+            "policyVersion": "demo-grant-policy-v2",
+            "recordedAt": 1795991710,
+            "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed the applicant's performance assessment.",
             "relationshipDate": ""
           },
           {
-            "decision": "NO_CONFLICT",
-            "disclosurePassage": "I reviewed one pull request in the same shared repository as an ordinary peer. I never set goals, approved work, or assessed their performance; we had no supervisory relationship.",
-            "evidenceVersion": 2,
-            "explanation": "Ordinary peer pull-request review without goal-setting, approval authority, or performance assessment does not establish direct supervision of the applicant's project work. The disclosed conduct does not satisfy the frozen conduct clause.",
-            "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-            "policyVersion": "demo-grant-policy-v1",
-            "recordedAt": 1795467253,
-            "relationship": "The discloser reviewed one pull request as an ordinary peer and did not set goals, approve work, or assess the other party's performance.",
-            "relationshipDate": "2026-03-01"
-          }
-        ],
-        "seat": 2,
-        "status": "RESOLVED"
-      },
-      {
-        "appId": "B",
-        "assignmentVersion": 1,
-        "challengeCutoff": 1795468282,
-        "clarificationUsed": false,
-        "decision": "INSUFFICIENT",
-        "evidenceVersion": 1,
-        "explanation": "No resolved ruling was recorded before the frozen resolution deadline; the seat is vacant.",
-        "id": "4",
-        "openedAt": 1795466482,
-        "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
-        "passage": "We worked together last year.",
-        "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-        "policyVersion": "demo-grant-policy-v1",
-        "relationship": "The disclosure says the reviewer and applicant worked together, but does not specify the work or establish that the reviewer directly supervised the applicant\u2019s project work.",
-        "relationshipDate": "",
-        "resolutionDeadline": 1795470082,
-        "rulings": [
-          {
+            "citedRelationshipDate": "2026-11-24",
             "decision": "INSUFFICIENT",
-            "disclosurePassage": "We worked together last year.",
-            "evidenceVersion": 1,
-            "explanation": "The clause applies only to direct supervision of the applicant\u2019s project work; that relationship is not established.",
+            "disclosurePassage": "On 2026-11-24 I set the applicant's project goals, approved their work and signed their performance assessment.",
+            "evidenceVersion": 2,
+            "explanation": "These actions establish direct supervision of the applicant's project work under the clause. The date window is left to code. The cited date is after the frozen reference date and cannot establish past conduct.",
             "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-            "policyVersion": "demo-grant-policy-v1",
-            "recordedAt": 1795466909,
-            "relationship": "The disclosure says the reviewer and applicant worked together, but does not specify the work or establish that the reviewer directly supervised the applicant\u2019s project work.",
+            "policyVersion": "demo-grant-policy-v2",
+            "recordedAt": 1795991820,
+            "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed the applicant's performance assessment.",
             "relationshipDate": ""
           }
         ],

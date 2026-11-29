@@ -11,7 +11,7 @@ const DEMO = {
   },
   supervision: {
     title: 'Goals, approvals, assessment', app: 'A', outcome: 'CONFLICT', date: '2026-05-23', status: 'Finalized ruling',
-    passage: 'Six months before the round I set Mara’s project goals, approved her work, and signed her performance assessment.',
+    passage: 'On 2026-05-23 I set Mara’s project goals, approved her work, and signed her performance assessment.',
     relationship: 'The reviewer set the applicant’s goals, approved project work, and signed a performance assessment. Those acts establish direct supervision under the clause.',
     explanation: 'The supported date falls inside the frozen 24-month window; code applies the date comparison and records CONFLICT.',
   },
