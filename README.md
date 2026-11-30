@@ -3,7 +3,7 @@
 A grants panel that shows its work: when a reviewer's disclosed relationship is challenged, GenLayer validators rule on the conduct, contract code replaces the seat for that application only, and the recused wallet cannot vote even by calling the contract directly.
 
 Live app: [recusal.vercel.app](https://recusal.vercel.app) (no wallet needed to inspect).
-Contract: [`0x1B18Bf76D50352C174aEeBAf1BeD9815CE3A43a3`](https://explorer-studio.genlayer.com/address/0x1B18Bf76D50352C174aEeBAf1BeD9815CE3A43a3) on GenLayer StudioNet (chain 61999).
+Contract: [`0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B`](https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B) on GenLayer StudioNet (chain 61999).
 Proof: [docs/PROOF_MANIFEST.md](docs/PROOF_MANIFEST.md), every transaction linked.
 
 Open [Inspect this ruling](https://recusal.vercel.app/#featured-ruling) to compare the disclosure, policy clause and before and after roster. The featured proof links the rejected A vote, the same reviewer's accepted B vote and the alternate's accepted A vote. The steward desk tracks submitted wallet writes until StudioNet records finality and displays the execution outcome.
@@ -20,10 +20,10 @@ All names, applications and disclosures are fictional. The policy is a demo poli
 ## Review the live proof
 
 1. Open [Inspect this ruling](https://recusal.vercel.app/#featured-ruling) without a wallet. Read the clause, disclosure and relationship finding alongside the before and after roster.
-2. Check that Rowan is replaced on A and remains on B. Follow the three receipt links for [A rejection](https://explorer-studio.genlayer.com/tx/0xb63168eb29e055bac7e95b577705861d013a0674501cf427c97d614458c79091), [B acceptance](https://explorer-studio.genlayer.com/tx/0x2cba91ef0bb500b450b7e84445b0779fb25cb4b99f764e7547a8e18d18f55aa8) and [alternate A acceptance](https://explorer-studio.genlayer.com/tx/0x71b04de4efb660c9bb60978d5884c4359a5304f7cfeb249360edbb6926ccada5).
-3. Open the [evidence ledger](https://recusal.vercel.app/#records) and inspect the vacancy and finalization receipts.
+2. Check that Rowan is replaced on A and remains on B. Open the [A rejection](https://explorer-studio.genlayer.com/tx/0xb4c50e57309807ca898fd3bb52b41f503a6eee707549d2469d8131d4eb65b065), [B acceptance](https://explorer-studio.genlayer.com/tx/0x90adf8216d8876330e4b6008dd2f36b9350a0e9224f24d5b99d72e72040f17a3) and [alternate A acceptance](https://explorer-studio.genlayer.com/tx/0x04524c52612e433a02e998b66e353956466dacb7510e58aac986081546419143) receipts.
+3. Open the [evidence ledger](https://recusal.vercel.app/#records) and inspect the unsupported-date ruling, future-date ruling, vacancy, and premature-finalization rejection.
 
-**Expected outcome.** The conflict replaces Rowan on A only. StudioNet rejects Rowan’s A vote, accepts Rowan’s B vote and accepts the alternate’s A vote. The public-panel case keeps its seat, one case resolves after clarification, and the unresolved case becomes vacant. A and B both finalize YES.
+**Expected outcome.** The cited date controls the conflict ruling on A despite a different date claim. StudioNet rejects Rowan’s A vote and accepts Rowan’s B vote and the alternate’s A vote. The unrelated filing date and the future date both yield `INSUFFICIENT`, and the challenged B seat expires into a vacancy. StudioNet rejects early finalization. A and B finalize YES once all occupied seats vote.
 
 ## Run it
 
@@ -72,7 +72,7 @@ The app harness runs the existing controls and SDK with an injected EIP-1193 tes
 
 ## Limits
 
-- Validators agree on four disclosures in the live run; this is not a general proof of ruling quality. Every ruling is public, with its quote.
+- The corrected round demonstrates validator agreement on its fictional disclosures. Each ruling records its public citation.
 - StudioNet enforces a fee policy; the app and scripts deposit ten times the quoted fee and the unused part is refunded.
 - One operator controls all demo wallets.
 
