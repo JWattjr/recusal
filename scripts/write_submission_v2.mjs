@@ -36,6 +36,8 @@ const completed = Boolean(run.completed && verification?.status === 'PASS'
   && viewport?.audit === 'PASS' && viewport?.tamper?.includes('Altered report rejected'));
 const countVotes = (value) => value
   ? `${value.agree} agree / ${value.disagree} disagree / ${value.idle} idle of ${value.validators}` : 'validator counts unavailable';
+const receiptReason = (value) => String(value ?? '')
+  .replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').trim().replace(/\|/g, '\\|');
 const contractEntries = [
   { label: 'Active Conflict Docket v2 - StudioNet', address: evidence.contractAddress },
   ...(evidence.supersededContracts || []).map((item) => ({ label: 'Superseded v2 proof target - no ruling was sent', address: item.contract })),
@@ -52,7 +54,8 @@ const rulingEntries = evidence.cases.map((item) => {
 const transactionEntries = Object.entries(evidence.transactions).map(([label, item]) => {
   const votes = item.validatorVotes ? countVotes(item.validatorVotes)
     : item.consensus === 'Not validator-mediated' ? 'not applicable' : countVotes(null);
-  const reason = item.reason ? ` · reason: ${item.reason}` : '';
+  const reasonText = receiptReason(item.reason);
+  const reason = reasonText ? ` · reason: ${reasonText}` : '';
   return `| ${item.action || label} | ${item.status} | ${item.executionOutcome || 'n/a'} · ${item.consensus || 'no consensus label'} · ${votes}${reason} | [${item.hash}](${base}/tx/${item.hash}) |`;
 }).join('\n');
 const addressEntries = links.addresses.map((item) =>
@@ -73,11 +76,11 @@ const featured = {
   b: evidence.transactions['accepted-reviewer-B'],
   altA: evidence.transactions['accepted-alternate-A'],
 };
-const proof = `- Former reviewer on A: ${featured.rejected?.executionOutcome || 'unavailable'}; receipt ${featured.rejected?.hash || 'missing'}; reason: ${featured.rejected?.reason || rejected.expectedExecutionError}.
+const proof = `- Former reviewer on A: ${featured.rejected?.executionOutcome || 'unavailable'}; receipt ${featured.rejected?.hash || 'missing'}; reason: ${receiptReason(featured.rejected?.reason) || rejected.expectedExecutionError}.
 - Same reviewer on B: ${featured.b?.executionOutcome || 'unavailable'}; receipt ${featured.b?.hash || 'missing'}.
 - Alternate on A: ${featured.altA?.executionOutcome || 'unavailable'}; receipt ${featured.altA?.hash || 'missing'}.
 - Round 2: A ${a.yes}-${a.no} ${a.result}; B ${b.yes}-${b.no} ${b.result}; phase ${r2.phase}. Counted vote receipts: ${accepted.length}.
-- Round 2 opening: ${initialRound2Open?.executionOutcome === 'Execution succeeded' ? 'the first opener succeeded' : `the first pre-deadline opener was rejected and retained at ${initialRound2Open?.hash || 'missing hash'} (${initialRound2Open?.reason || 'reason not recorded'})`}; post-deadline opener ${successfulRound2Open?.executionOutcome || 'unavailable'} at ${successfulRound2Open?.hash || 'missing hash'}.`;
+- Round 2 opening: ${initialRound2Open?.executionOutcome === 'Execution succeeded' ? 'the first opener succeeded' : `the first pre-deadline opener was rejected and retained at ${initialRound2Open?.hash || 'missing hash'} (${receiptReason(initialRound2Open?.reason) || 'reason not recorded'})`}; post-deadline opener ${successfulRound2Open?.executionOutcome || 'unavailable'} at ${successfulRound2Open?.hash || 'missing hash'}.`;
 const deadline = 'Each case stores its own cutoff at open time (+30 minutes) and resolution deadline (+30 minutes after cutoff). Clarification changes evidence only; it cannot move either deadline. One assignment version admits one case. An unresolved seat can be closed permissionlessly after the deadline and remains vacant in the register-derived roster.';
 const portal = `# Conflict Docket portal submission\n\n**Status:** ${completed ? 'Evidence verified; ready for manual review. This file does not submit or edit a Portal record.' : 'Live proof is incomplete; do not describe this as fully proven. This file does not submit or edit a Portal record.'}\n\n## One-line summary\n\n${summary}\n\n## Product description\n\n${description}\n\nCharacter count: ${description.length}/1,000.\n\n## Website\n\n${website}\n\n## Reviewer steps\n\n1. Open the Conflict Docket without connecting a wallet. Choose a case file and inspect its frozen clause, disclosure passage, recorded relationship, supported date, comparison, register entry, and tally effect.\n2. Compare the before-and-after rosters for applications A and B. Confirm the conflict replaces the reviewer on A only.\n3. Open the wallet-free audit. Check that the former reviewer's A ballot is rejected, the same reviewer can vote on B, and the alternate can vote on A.\n4. Review recorded transaction receipts separately from current latest-final contract reads. Confirm the two-round tally checks pass.\n5. Use the altered-report control. The independent audit must reject the modified tally.\n\n## Expected outcome\n\n${expected}\n\nCharacter count: ${expected.length}/500.\n\n## Separate contract evidence entries\n\nSelect **GenLayer Explorer Contract** for each address row. Each direct URL is canonical for StudioNet, chain 61999, is verified as type 'CONTRACT' through the Explorer API with Chrome's user agent, and the address page returned HTTP 200.\n\n| Evidence type | Label | Direct URL |\n|---|---|---|\n${contractEntries}\n\nTransaction links, source, and the repository are additional evidence; they do not replace the separate contract entries.\n\n## Featured A/B proof\n\n${proof}\n\n## Ruling receipts\n\n| Disclosure | Assignment | Recorded verdict | Relationship date | Validator receipt | Transaction |\n|---|---|---|---|---|---|\n${rulingEntries}\n\n## Other evidence\n\n- Website: ${website}\n- Repository: ${repo}\n- Case files: ${website}/docket.html\n- Two-round audit: ${website}/docket-audit.html\n- Receipt manifest: [docs/PROOF_MANIFEST.md](PROOF_MANIFEST.md)\n- Explorer link audit: [docs/submission/explorer-link-audit.json](submission/explorer-link-audit.json)\n- Live verifier output: [docs/submission/verify-docket-v2.json](submission/verify-docket-v2.json)\n- Demo clip URL (GitHub; not YouTube): ${videoUrl}\n- Local demo video: [docs/submission/conflict-docket-demo.mp4](submission/conflict-docket-demo.mp4)\n- Narration and scene order: [docs/submission/demo-script.md](submission/demo-script.md)\n\n## Character limits\n\n- One-line summary: ${summary.length}/180\n- Product description: ${description.length}/1,000\n- Expected outcome: ${expected.length}/500\n`;
 await writeFile('docs/portal.md', portal, 'utf8');
