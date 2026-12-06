@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="description" content="Independently recheck Recusal's fictional StudioNet ballot using finalized contract state and public receipts." />
+    <title>Ballot audit — Recusal</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./audit.css" />
+    <script src="./vendor/genlayer.js"></script>
+    <script type="module" src="./ballot-audit-page.js"></script>
+  </head>
+  <body class="audit-page">
+    <a class="skip-link" href="#audit-main">Skip to ballot audit</a>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="Recusal home"><span class="seal" aria-hidden="true">R</span><span>Recusal</span></a>
+      <nav aria-label="Main navigation"><a href="./#featured-ruling">The ruling</a><a href="./#panel">Panel &amp; ballot</a><a href="./#records">Records</a><a class="active-nav" href="./audit.html" aria-current="page">Ballot audit</a></nav>
+      <a class="button button-outline" href="./">Return to Recusal</a>
+    </header>
+    <main id="audit-main">
+      <section class="audit-intro">
+        <div>
+          <p class="dateline"><span>Independent evidence check</span><span class="dateline-rule"></span><span id="networkLabel">StudioNet · chain 61999</span></p>
+          <h1>One ruling.<br /><em>Two ballots.</em></h1>
+          <p class="intro-text">Recheck the frozen seats, every counted vote, both final results, and the former reviewer's rejected vote against latest-final contract state and public receipts. No wallet is needed.</p>
+        </div>
+        <a id="contractLink" class="audit-contract-seal" href="https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B" target="_blank" rel="noopener">
+          <span>DEPLOYED CONTRACT</span><strong>STUDIONET</strong><span>OPEN EXPLORER ↗</span>
+        </a>
+      </section>
+
+      <section class="audit-status" aria-live="polite" aria-atomic="true">
+        <div class="audit-status-mark" id="statusMark" aria-hidden="true">··</div>
+        <div class="audit-status-copy"><p class="section-kicker" id="statusKicker">Checking public evidence</p><h2 id="statusTitle">Connecting to StudioNet…</h2><p id="statusDetail">The audit will not pass if the RPC or required receipts cannot be checked.</p></div>
+        <div class="audit-status-actions"><button class="button button-dark" id="recheckButton" type="button">Recheck evidence</button><button class="button button-outline" id="downloadButton" type="button" disabled>Download JSON</button></div>
+      </section>
+
+      <div class="audit-grid">
+        <section class="audit-panel" aria-labelledby="ruling-title">
+          <div class="audit-panel-heading"><p class="section-kicker">Inspect this ruling</p><span id="rulingDecision" class="status-label conflict-label">CONFLICT · APPLICATION A</span></div>
+          <h2 id="ruling-title">The cited conduct,<br /><em>under the frozen clause.</em></h2>
+          <div class="ruling-details">
+            <div><span class="detail-label">Policy clause · <span id="policyVersion"></span></span><blockquote id="policyClause"></blockquote></div>
+            <div><span class="detail-label">Relevant disclosure passage</span><blockquote id="disclosurePassage"></blockquote></div>
+            <div><span class="detail-label">Relationship the passage establishes</span><p id="relationshipSummary"></p></div>
+            <div class="ruling-meta"><span>Supported date</span><strong id="relationshipDate"></strong><span>Frozen reference</span><strong id="referenceDate"></strong></div>
+          </div>
+          <p class="audit-note">Validators assess whether the described conduct satisfies the clause. Contract code applies the 24-month date comparison after a supported date is available.</p>
+        </section>
+
+        <section class="audit-panel roster-panel" aria-labelledby="roster-title">
+          <div class="audit-panel-heading"><p class="section-kicker">Assignment scope</p><span class="detail-label">BEFORE → FROZEN BALLOT</span></div>
+          <h2 id="roster-title">A changes.<br /><em>B remains.</em></h2>
+          <div id="rosterComparison" class="roster-comparison"></div>
+          <p class="audit-note">The roster on the right is read from the finalized contract. The former reviewer's address is rejected for A's frozen seat and remains eligible on B.</p>
+        </section>
+      </div>
+
+      <section class="ballot-section" aria-labelledby="ballot-title">
+        <div class="ballot-heading">
+          <div><p class="section-kicker">Counted receipts · current contract read</p><h2 id="ballot-title">The ballot is <em>enforced.</em></h2></div>
+          <div class="application-tabs" role="tablist" aria-label="Choose an application">
+            <button id="tabA" class="application-tab" type="button" role="tab" aria-selected="true" aria-controls="applicationAudit">Application A <span>2–1</span></button>
+            <button id="tabB" class="application-tab" type="button" role="tab" aria-selected="false" aria-controls="applicationAudit">Application B <span>2–0</span></button>
+          </div>
+        </div>
+        <div id="applicationAudit" class="application-audit" role="tabpanel" tabindex="0"></div>
+      </section>
+
+      <section class="rejected-proof" aria-labelledby="rejected-title">
+        <div><p class="section-kicker">Excluded from counted votes · observed on-chain</p><h2 id="rejected-title">The former reviewer<br /><em>cannot vote on A.</em></h2><p id="rejectedSummary">This transaction reached StudioNet and finalized with an execution rollback. The consensus lifecycle alone does not mean that the vote was accepted.</p></div>
+        <div id="rejectedReceipt" class="rejected-receipt"></div>
+      </section>
+
+      <section class="verification-details" aria-label="Verification sources">
+        <div><p class="section-kicker">Recorded receipts</p><p>Required transaction references from the published <a href="../docs/PROOF_MANIFEST.md">proof manifest</a> are fetched and checked individually.</p></div>
+        <div><p class="section-kicker">Current contract read</p><p id="readState">Latest-final <code>get_round</code> read is pending.</p></div>
+      </section>
+
+      <section class="reviewer-path" aria-labelledby="reviewer-path-title">
+        <div><p class="section-kicker">Reviewer path · about two minutes</p><h2 id="reviewer-path-title">Check it.<br /><em>Take it with you.</em></h2></div>
+        <ol><li>Compare A's replacement with B's unchanged seat.</li><li>Open a recorded receipt and inspect the decoded call.</li><li>Download the versioned JSON evidence package.</li><li>Recheck it with <code>npm run verify:ballot -- &lt;file&gt;</code>.</li></ol>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="wordmark" href="./"><span class="seal" aria-hidden="true">R</span><span>Recusal</span></a><p>Fictional demonstration · public receipts · no wallet required</p><a href="#audit-main" class="back-top">Back to top ↑</a></footer>
+  </body>
+</html>

@@ -31,6 +31,16 @@ The live app controls and GenLayer SDK submitted this round using an injected EI
 
 [Direct regression checks](../tests/direct/test_recusal.py) · [StudioNet app-path checks](../scripts/verify-wallet-path.mjs)
 
+## Independent ballot audit v1
+
+The wallet-free [audit page](https://recusal.vercel.app/audit.html) checks `get_round` at latest-final and retrieves the ballot-open, accepted-vote, finalization, and separately rejected-vote transactions listed above. Its versioned JSON export is independently rechecked by the same validation module used in the page:
+
+```powershell
+npm run verify:ballot -- <evidence-package.json>
+```
+
+The verifier decodes GenLayer calldata, checks sender/destination/finality/execution, validates each occupied seat exactly once, rejects vacancy votes, recomputes the application tallies, and verifies the rejected vote's execution rollback. The release adds no chain transactions and does not change the deployed contract.
+
 ## Original submission evidence
 
 **Status: live on StudioNet (chain 61999). Every case below ran through consensus; nothing here is simulated.** Recorded by `scripts/live_run.py` (state in `deploy/live.json`), signed by gitignored test keys, never by a person's wallet.

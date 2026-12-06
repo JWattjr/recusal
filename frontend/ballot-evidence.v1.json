@@ -1,0 +1,92 @@
+{
+  "schema": "org.genlayer.recusal.ballot-proof",
+  "version": 1,
+  "network": {
+    "name": "StudioNet",
+    "chainId": 61999,
+    "rpcUrl": "https://studio.genlayer.com/api",
+    "explorerBase": "https://explorer-studio.genlayer.com"
+  },
+  "contractAddress": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+  "roundId": "recusal-microgrants-2026",
+  "roundTitle": "Fictional microgrant review",
+  "policy": {
+    "version": "demo-grant-policy-v2",
+    "referenceDate": "2026-11-23",
+    "clause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+    "disclosure": "On 2026-05-23 I set the applicant's project goals, approved their work and signed their performance assessment.",
+    "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed their performance assessment.",
+    "relationshipDate": "2026-05-23",
+    "decision": "CONFLICT"
+  },
+  "walletNames": {
+    "0x92c62d01102ed3c866720dc0a92004426402f27d": "Rowan Hale",
+    "0xa0210946c7cb12fed65ffcc06189ed6425909e70": "Ari Bello",
+    "0xdc672271ab77c56d826289535a213d824d37b098": "Tessa Morgan",
+    "0xc5ae7f0de1c462827401cf25714acb0558ed992b": "Jules Park"
+  },
+  "rosterBefore": {
+    "A": [
+      "0x92c62d01102ed3c866720dc0a92004426402f27d",
+      "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+      "0xdc672271ab77c56d826289535a213d824d37b098"
+    ],
+    "B": [
+      "0x92c62d01102ed3c866720dc0a92004426402f27d",
+      "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+      ""
+    ]
+  },
+  "receipts": {
+    "ballotOpen": "0xff8c5b3c120130b9d21278e596ce6ad29a2e356ecc3724bae29381878e88f2a8",
+    "ballotOpenSender": "0xfa64c0fb5899e9955020b5cab33e36751f8c1bc8",
+    "finalizations": {
+      "A": "0x29d62a522f4c5ebeb68f43dfac333d81a4c7b0d810478ada62d6a6eedf989678",
+      "B": "0x196458119dbd7c1b7ae8a2d57947bc4c561a16765b35336740e253e115a6e9be"
+    },
+    "acceptedVotes": {
+      "A": [
+        {
+          "seatIndex": 0,
+          "wallet": "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
+          "choice": 1,
+          "hash": "0x04524c52612e433a02e998b66e353956466dacb7510e58aac986081546419143"
+        },
+        {
+          "seatIndex": 1,
+          "wallet": "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+          "choice": 1,
+          "hash": "0x752f494b6d3de0aea6324abed919c5096ad534330998479918da60e4bd68d068"
+        },
+        {
+          "seatIndex": 2,
+          "wallet": "0xdc672271ab77c56d826289535a213d824d37b098",
+          "choice": 0,
+          "hash": "0x7081c6e6e4b0d9e6d2a86f23fbfa30733a81bb3208e5bae26a43d4e73aa62472"
+        }
+      ],
+      "B": [
+        {
+          "seatIndex": 0,
+          "wallet": "0x92c62d01102ed3c866720dc0a92004426402f27d",
+          "choice": 1,
+          "hash": "0x90adf8216d8876330e4b6008dd2f36b9350a0e9224f24d5b99d72e72040f17a3"
+        },
+        {
+          "seatIndex": 1,
+          "wallet": "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+          "choice": 1,
+          "hash": "0x89f98c212c7868a2e11c37161447970ecf4f31b0f8fb8f400315854d1d60a42c"
+        }
+      ]
+    },
+    "excludedVote": {
+      "application": "A",
+      "seatIndex": 0,
+      "wallet": "0x92c62d01102ed3c866720dc0a92004426402f27d",
+      "choice": 1,
+      "expectedExecutionError": "wallet is not eligible for this frozen seat",
+      "hash": "0xb4c50e57309807ca898fd3bb52b41f503a6eee707549d2469d8131d4eb65b065"
+    }
+  }
+}

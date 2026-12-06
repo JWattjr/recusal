@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:04,352
+Recusal checks finalized StudioNet receipts without a connected wallet.
+
+2
+00:00:04,632 --> 00:00:14,872
+Validators assess conduct against the frozen clause, cite the disclosure, and establish the relationship. Code applies the twenty-four-month rule once a date is supported.
+
+3
+00:00:15,152 --> 00:00:23,131
+The same reviewer held seats on A and B. The conflict replaces the reviewer on A while preserving the unrelated assignment on B.
+
+4
+00:00:23,411 --> 00:00:32,904
+The former reviewer’s A ballot finalized as a transaction, but execution rejected the vote for frozen-seat eligibility. This rejection is on-chain.
+
+5
+00:00:33,184 --> 00:00:39,712
+The reviewer’s B vote and alternate’s A vote count. The audit checks each receipt and recomputes both results.
+
+6
+00:00:39,992 --> 00:00:46,755
+Download the evidence package and recheck it with the read-only command. Changing a vote makes verification fail.

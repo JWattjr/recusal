@@ -1,35 +1,54 @@
-# Recusal Portal revision
+# Recusal · Portal submission fields
+
+## One-line summary
+
+Wallet-free audit of an application-scoped GenLayer recusal, frozen ballots, and on-chain receipts.
 
 ## Description
 
-Recusal gives a grants panel a public record of an application-specific conflict ruling. GenLayer validators independently check the conduct and its explicit date against a frozen policy, citing the disclosure. Code applies the 24-month date window and keeps unsupported or future dates INSUFFICIENT. A confirmed conflict promotes an alternate only on the challenged application. The frozen ballot rejects the former reviewer on A while permitting the same wallet to vote on B. Unresolved seats can expire into a vacancy. Every occupied seat must vote before finalization. All people and disclosures are fictional.
+Recusal is a public demonstration of application-scoped conflict rulings and ballot enforcement on GenLayer StudioNet. In a fictional grants round, GenLayer validators independently check whether disclosed conduct satisfies a frozen policy and identify the relevant passage; contract code applies the 24-month comparison once a usable relationship date is supported. A conflict replaces the reviewer only on the challenged application. The wallet-free audit reads the latest-final round, fetches and decodes ballot-open, vote, and finalization receipts, verifies contract destination, sender, application, seat, choice, finality, and execution, rejects duplicate receipts and votes for vacancies, and recomputes each tally against the contract result. A separately checked execution rollback shows the former reviewer rejected on A while remaining eligible on B. Exported versioned JSON can be rechecked with the read-only CLI. All people and disclosures are fictional.
 
-## Website and demo
+## Website
 
-- [Inspect this ruling](https://recusal.vercel.app/#featured-ruling)
-- [Original demo video](https://www.youtube.com/watch?v=kssoLo0jmxc)
+https://recusal.vercel.app/
+
+Direct audit page: https://recusal.vercel.app/audit.html
 
 ## Reviewer steps
 
-1. Open the live ruling without a wallet. Compare the quoted disclosure and policy with the before-and-after roster on A.
-2. Open the three featured vote receipts. The former reviewer is rejected on A and votes on B. The alternate votes on A.
-3. Open the evidence ledger and check the unsupported-date ruling, future-date ruling, and premature-finalization rejection. Compare them with the final A and B results.
+1. Open the audit page without a wallet. Read the frozen policy clause, cited disclosure passage, relationship finding, and supported date.
+2. Compare the before-and-after rosters. Confirm the former reviewer is replaced on A and remains on B.
+3. Switch between A and B. Open a counted vote receipt, then inspect the separately labeled A execution rollback.
+4. Compare the receipt links with each latest-final contract read and recomputed tally.
+5. Download the versioned JSON report. Recheck it in a terminal with `npm run verify:ballot -- <file>`.
 
 ## Expected outcome
 
-The disclosed date controls the A ruling despite a different date claim. The former reviewer is rejected on A and votes on B. The alternate votes on A. An unsupported date and a future date both leave B’s challenged seat INSUFFICIENT until it expires into a vacancy. Early finalization of A is rejected. After every occupied seat votes, A and B finalize YES.
+Latest-final StudioNet state and fetched receipts match the exported report. Application A finalizes YES at 2–1; B finalizes YES at 2–0 with one vacant seat. The former reviewer's A vote is rejected during execution; the same wallet's B vote and the alternate's A vote are counted. Missing or altered evidence fails, and unavailable RPC never passes.
 
 ## Evidence entries
 
-Use the direct address as a separate **GenLayer Explorer Contract** entry on the corrected submission.
+Add each deployed contract address as its own **GenLayer Explorer Contract** entry. These direct URLs were checked on the StudioNet Explorer; the API returned the same address and type `CONTRACT` for each.
 
-| Type | Label | Link |
+| Portal evidence type | Label | Direct URL |
 |---|---|---|
-| GenLayer Explorer Contract | Corrected Recusal on StudioNet | [Contract](https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B) |
-| GitHub Repository | Source | [JWattjr/recusal](https://github.com/JWattjr/recusal) |
-| URL | Regression checks | [Direct tests](https://github.com/JWattjr/recusal/blob/main/tests/direct/test_recusal.py) |
-| Transaction | Premature finalization rejected | [Receipt](https://explorer-studio.genlayer.com/tx/0xc63f2d5c18740b42fda473d7fe7fa5c00ce8bb97523213c07f46d130eb0ea6c6) |
-| Transaction | Date claim overridden by the cited date | [Receipt](https://explorer-studio.genlayer.com/tx/0xac3f4398c6abf56b8610557dea49cf329bfb7b7b06dc9463902f477bc2139cb6) |
-| Transaction | Unrelated date treated as insufficient | [Receipt](https://explorer-studio.genlayer.com/tx/0x511675c0f8400338832de94cba8563f0527e3d8e1a3d2d023458447b48b27ac9) |
-| Transaction | Future date treated as insufficient | [Receipt](https://explorer-studio.genlayer.com/tx/0xeaab7dac4eab7da3b1aeebcce88949a47aec26a80b770205f7e46782d6310011) |
-| URL | Complete transaction ledger | [Proof manifest](https://github.com/JWattjr/recusal/blob/main/docs/PROOF_MANIFEST.md) |
+| GenLayer Explorer Contract | Active Recusal contract · StudioNet | https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B |
+| GenLayer Explorer Contract | App write-path verification round · StudioNet | https://explorer-studio.genlayer.com/address/0xa0077De3727EfF57C1CA39bb7823Fc396f52e829 |
+| GenLayer Explorer Contract | Retired prior Recusal deployment · historical only | https://explorer-studio.genlayer.com/address/0x1B18Bf76D50352C174aEeBAf1BeD9815CE3A43a3 |
+| URL | Wallet-free independent ballot audit | https://recusal.vercel.app/audit.html |
+| GitHub Repository | Source repository | https://github.com/JWattjr/recusal |
+| URL | Changes since accepted baseline | https://github.com/JWattjr/recusal/compare/9e4ecab9aa8f3cc3ec2fbc0a8606c4423640fd74...main |
+| URL | Receipt manifest | https://github.com/JWattjr/recusal/blob/main/docs/PROOF_MANIFEST.md |
+| Transaction | Rejected former-reviewer vote on A · execution rollback | https://explorer-studio.genlayer.com/tx/0xb4c50e57309807ca898fd3bb52b41f503a6eee707549d2469d8131d4eb65b065 |
+| Transaction | Same reviewer accepted on B | https://explorer-studio.genlayer.com/tx/0x90adf8216d8876330e4b6008dd2f36b9350a0e9224f24d5b99d72e72040f17a3 |
+| Transaction | Alternate accepted on A | https://explorer-studio.genlayer.com/tx/0x04524c52612e433a02e998b66e353956466dacb7510e58aac986081546419143 |
+| Transaction | Finalize application A | https://explorer-studio.genlayer.com/tx/0x29d62a522f4c5ebeb68f43dfac333d81a4c7b0d810478ada62d6a6eedf989678 |
+| Transaction | Finalize application B | https://explorer-studio.genlayer.com/tx/0x196458119dbd7c1b7ae8a2d57947bc4c561a16765b35336740e253e115a6e9be |
+
+### Demo video field
+
+The updated 45–60 second clip is ready at [`docs/submission/recusal-ballot-audit-demo.mp4`](submission/recusal-ballot-audit-demo.mp4). Upload this clip to the existing YouTube channel, then paste the resulting public URL in the Portal's **Demo video URL** field. The previous video link (`https://youtu.be/kssoLo0jmxc`) is an earlier cut and does not show the new independent audit; replace it after uploading this update.
+
+## Field lengths
+
+The Portal fields are kept under the requested limits: one-line summary 99/180 characters, description 969/1,000 characters, and expected outcome 350/500 characters. Exact counts are recorded in [`docs/submission/milestone-v1.md`](submission/milestone-v1.md).
