@@ -1,10 +1,10 @@
 {
-  "contractAddress": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+  "contractAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
   "network": "studionet",
   "chainId": 61999,
   "rpcUrl": "https://studio.genlayer.com/api",
   "explorerBase": "https://explorer-studio.genlayer.com",
-  "explorerUrl": "https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+  "explorerUrl": "https://explorer-studio.genlayer.com/address/0x37E09ddd52699822695cB991870d64bDff83741e",
   "explorerTxBase": "https://explorer-studio.genlayer.com/tx/",
   "walletNames": {
     "0x92c62D01102ED3c866720dC0a92004426402f27d": "Rowan Hale",
@@ -18,423 +18,615 @@
   },
   "recordedReceipts": [
     {
-      "id": "wallet-path-deploy",
-      "action": "Deploy wallet path verification contract",
-      "hash": "0x6175a1af64b09c1534e19546fa6ef71ab7f698ffa57e5e95b9f1f7537cb1529e",
+      "id": "deploy",
+      "action": "Deploy",
+      "hash": "0xa65432f3b0ed11baf52311ecfb38e59445ad3a8b2d934aad6c8057f3ce89ffe5",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "wallet-map",
-      "action": "Freeze wallet map",
-      "hash": "0x723df1cc17dab591e1bcf0d14aff4a07db74515d249db9f0daf9189931476120",
+      "id": "configure-wallets",
+      "action": "Configure Wallets",
+      "hash": "0xefdcbdc41b1fc01fe9c278defe3f488214782f51e582c8f3f129e6f2d8cf77ba",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "assignments",
-      "action": "Open assignments",
-      "hash": "0xfe4c0021ddffc081fd07b0cf8e85cbc7b54da2d456db452388ff46c6e75f4299",
+      "id": "open-assignments",
+      "action": "Open Assignments",
+      "hash": "0x3b18f81c27289b1fad40cc9270f33be7fc9ad9c852797acb3004d8d26b451158",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 5,
+        "disagree": 0,
+        "idle": 0,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "conflict-case",
-      "action": "Open A disclosure",
-      "hash": "0xa98fe2e7e798c9911efd38a08c0dafecf1b1b1b0544a35a3cabd9dcbd405a3c0",
+      "id": "funding-transfer",
+      "action": "Single upfront test funding transfer",
+      "hash": "0x63cbb2bcb4cab659e67836e0f8a6982a8a02f227d56d3a098c7e61f1082ae86f",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Finalized funding transfer",
+      "consensus": "Not validator-mediated",
+      "validatorVotes": null,
+      "reason": "",
+      "amountWei": "100000000000000000",
+      "targetAddress": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "fee": ""
     },
     {
-      "id": "timeout-case",
-      "action": "Open unresolved B disclosure",
-      "hash": "0xb177eb93941903e9a1b6c8ac3f23336594a248a36a0fd12efe67ca7d7a0c7d8a",
+      "id": "open-clear-conflict",
+      "action": "Open Clear Conflict",
+      "hash": "0x41faa10f6e0fc5a5732cb3470edf8b55fe4106695b681cda2c5e5064a1c3fe61",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\f1",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "conflict-ruling",
-      "action": "Record A conflict ruling",
-      "hash": "0xac3f4398c6abf56b8610557dea49cf329bfb7b7b06dc9463902f477bc2139cb6",
+      "id": "rule-clear-conflict",
+      "action": "Rule Clear Conflict",
+      "hash": "0x9fd3dcc6b5180c1a4caa7e1494d3f3d205b920ef276047805ecb0f7f2f780cee",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "unsupported-date-ruling",
-      "action": "Record INSUFFICIENT for an unsupported date claim",
-      "hash": "0x511675c0f8400338832de94cba8563f0527e3d8e1a3d2d023458447b48b27ac9",
+      "id": "open-clear-no-conflict",
+      "action": "Open Clear No Conflict",
+      "hash": "0xa312ef802c365bbab0501af247d64c3fe3298ead7861b4e064ce6e77d6d35076",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\f2",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "future-date-clarification",
-      "action": "Clarify B with a date after the frozen reference date",
-      "hash": "0x631a929ff20a92bcdc6ebafb9f2de2ac10fc4d64ee0c11beacee33f56b85e1e2",
+      "id": "rule-clear-no-conflict",
+      "action": "Rule Clear No Conflict",
+      "hash": "0x5f1a732ba62f5dab3986aa38a1d9ed99f60f8eae7895e2dcfca3459692df0da8",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "future-date-ruling",
-      "action": "Record INSUFFICIENT for the future date",
-      "hash": "0xeaab7dac4eab7da3b1aeebcce88949a47aec26a80b770205f7e46782d6310011",
+      "id": "open-boundary-23-months",
+      "action": "Open Boundary 23 Months",
+      "hash": "0x02ee7bfea4bb44543ea1d59f1daab182ed0366534b3c2e4415da15cbf1219f32",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\f3",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "rule-boundary-23-months",
+      "action": "Rule Boundary 23 Months",
+      "hash": "0x5cda1fb9a3f6e41beb428823607f4565b27c66c89e38619ee09ddd71bdbe7cbc",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 1,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "open-boundary-25-months",
+      "action": "Open Boundary 25 Months",
+      "hash": "0x854b0df69105cd3f01062d9eaec39c17392d780cd98c50e678403f45f46046bf",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\f4",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "rule-boundary-25-months",
+      "action": "Rule Boundary 25 Months",
+      "hash": "0xae92567ecd4334e7e5ddd9bc10ca64b52cf2ed885eedbb62d874c4f2b53f484f",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "open-unusable-date",
+      "action": "Open Unusable Date",
+      "hash": "0x091f7a65afc42abd6f2358530903f86ce0c528e270db8f4f0c4a3254348dbb52",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\f5",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "rule-unusable-date",
+      "action": "Rule Unusable Date",
+      "hash": "0x1daaef914c6a124fff57e180c9b99c8faf3b877652aeb5f83c01e669a5a26340",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
       "id": "timeout-vacancy",
-      "action": "Close expired B seat as a vacancy",
-      "hash": "0x2c913a8ccd058878a9c1e30fd5c3def6624365ddcb728577df72367680b41cba",
+      "action": "Timeout Vacancy",
+      "hash": "0x733bf5439776e63aeac988e60ee0e9747e96c0c3f8bacd621873e393e5a64ef0",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "open-ballot",
-      "action": "Freeze the ballot",
-      "hash": "0xff8c5b3c120130b9d21278e596ce6ad29a2e356ecc3724bae29381878e88f2a8",
+      "id": "open-paraphrased-relationship",
+      "action": "Open Paraphrased Relationship",
+      "hash": "0xafdaf1f2d0d4e37d426db69869f93d62038a9c5e14eb78a3167d401143293006",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\f6",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "rejected-A",
-      "action": "Former reviewer vote on A",
-      "hash": "0xb4c50e57309807ca898fd3bb52b41f503a6eee707549d2469d8131d4eb65b065",
+      "id": "rule-paraphrased-relationship",
+      "action": "Rule Paraphrased Relationship",
+      "hash": "0xb042851f12ed6fc56d09ef5e0d627c8f84c2a56a1e26193b86b9a9df62a0f0bc",
       "status": "FINALIZED",
-      "executionOutcome": "Execution rejected: wallet is not eligible for this frozen seat"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "accepted-B",
-      "action": "Shared reviewer vote on B",
-      "hash": "0x90adf8216d8876330e4b6008dd2f36b9350a0e9224f24d5b99d72e72040f17a3",
+      "id": "open-decoy-title",
+      "action": "Open Decoy Title",
+      "hash": "0x4af1b644ebf9721ea1a6cbfd7997c53ac17b4b57ca153cc5643206a05aa2bfc3",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\f7",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "accepted-A",
-      "action": "Alternate vote on A",
-      "hash": "0x04524c52612e433a02e998b66e353956466dacb7510e58aac986081546419143",
+      "id": "rule-decoy-title",
+      "action": "Rule Decoy Title",
+      "hash": "0x10b1bf4ba542c6ea96c384e53adc6393d9a51724d690869a2979d23ab68ceb12",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "premature-finalization",
-      "action": "Reject premature finalization of A",
-      "hash": "0xc63f2d5c18740b42fda473d7fe7fa5c00ce8bb97523213c07f46d130eb0ea6c6",
+      "id": "open-round2",
+      "action": "Open Round2",
+      "hash": "0xe263ff73f3ce5bbfddecba58b3eaa0c7706e27115c062400aeffd6cea41e8625",
       "status": "FINALIZED",
-      "executionOutcome": "Execution rejected: all occupied seats must vote before finalization"
+      "executionOutcome": "Execution rejected",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "[EXPECTED] steward opens a timely round; anyone may advance after the latest resolution deadline",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "accepted-A-seat-two",
-      "action": "Reviewer two vote on A",
-      "hash": "0x752f494b6d3de0aea6324abed919c5096ad534330998479918da60e4bd68d068",
+      "id": "open-round2-after-deadline",
+      "action": "Open Round2 After Deadline",
+      "hash": "0x462effda795c3fe2c22810ccb47663a866a206affb3c3078e6b62cfc43b4dcb6",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "accepted-A-seat-three",
-      "action": "Reviewer three vote on A",
-      "hash": "0x7081c6e6e4b0d9e6d2a86f23fbfa30733a81bb3208e5bae26a43d4e73aa62472",
+      "id": "rejected-reviewer-A",
+      "action": "Rejected Reviewer A",
+      "hash": "0x186bbb69e266ffef912a35363061d8b66bc3aea390aa1dd36aface451c52cdf0",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution rejected as expected",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 5,
+        "disagree": 0,
+        "idle": 0,
+        "validators": 5
+      },
+      "reason": "[EXPECTED] wallet is not eligible for this frozen seat",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "accepted-B-seat-two",
-      "action": "Reviewer two vote on B",
-      "hash": "0x89f98c212c7868a2e11c37161447970ecf4f31b0f8fb8f400315854d1d60a42c",
+      "id": "accepted-alternate-A",
+      "action": "Accepted Alternate A",
+      "hash": "0xca9359d7d0d65cfd6fb80e3ac583b65e44c9979ad2f29c63f003ad5f694fce55",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "finalize-A",
-      "action": "Finalize A",
-      "hash": "0x29d62a522f4c5ebeb68f43dfac333d81a4c7b0d810478ada62d6a6eedf989678",
+      "id": "accepted-reviewer-two-A",
+      "action": "Accepted Reviewer Two A",
+      "hash": "0x8f0e7a50dad0a70d0f493126b18a970102cf751f86495746c4212a238b336449",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
     },
     {
-      "id": "finalize-B",
-      "action": "Finalize B",
-      "hash": "0x196458119dbd7c1b7ae8a2d57947bc4c561a16765b35336740e253e115a6e9be",
+      "id": "accepted-reviewer-three-A",
+      "action": "Accepted Reviewer Three A",
+      "hash": "0x2895841152ca434a0660251319f6de7f22005a71df9d08eb3717c58284f0fc9f",
       "status": "FINALIZED",
-      "executionOutcome": "Execution succeeded"
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "accepted-reviewer-B",
+      "action": "Accepted Reviewer B",
+      "hash": "0xa046fd1549cbd00b8de03d8791a35e89ab0f80b20395502b365745eec49c14b6",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "accepted-reviewer-two-B",
+      "action": "Accepted Reviewer Two B",
+      "hash": "0xef48bb7cc1f8cf8b7588feb29cdd2022dc7049eb1891184e524b14ceb2a0941d",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 5,
+        "disagree": 0,
+        "idle": 0,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "accepted-reviewer-three-B",
+      "action": "Accepted Reviewer Three B",
+      "hash": "0x42a1406057d3f6c79e330a4a953b1a71a6925ce7253a5b2b20d84b595ed577e4",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "finalize-round2-A",
+      "action": "Finalize Round2 A",
+      "hash": "0x074d9a34e1e5cd72c70330a9dc35e12d5acaeb7ff7a99bb053548dc72d6e6c22",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "finalize-round2-B",
+      "action": "Finalize Round2 B",
+      "hash": "0x0de5e59c682e6eb879a93c52d141db0e582cd5792ece5486e8a5b208032df561",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "fee": ""
+    },
+    {
+      "id": "superseded-v2-deploy",
+      "action": "Superseded V2 Deploy",
+      "hash": "0x1531e66d1a94317c495665302891f81a894fcfd19a36f89124fd57ba6576f2a2",
+      "status": "FINALIZED",
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "fee": ""
+    },
+    {
+      "id": "superseded-v2-configure-wallets",
+      "action": "Superseded V2 Configure Wallets",
+      "hash": "0x3ac716ca5e5f0d89d2c9429ce2fedf2374e13d1361afa1dfd3729f9157c48091",
+      "status": "FINALIZED",
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "fee": ""
+    },
+    {
+      "id": "superseded-v2-open-assignments",
+      "action": "Superseded V2 Open Assignments",
+      "hash": "0x095eff3a17a2dbe163c2c7f7b2ce8026f46c8cb9440a101684b7af45cc0cec8c",
+      "status": "FINALIZED",
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "reason": "\u0000",
+      "amountWei": "",
+      "targetAddress": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "fee": ""
+    },
+    {
+      "id": "superseded-v2-open-clear-conflict",
+      "action": "Superseded V2 Open Clear Conflict",
+      "hash": "0x7fb0f914f81ed5792ec8085cb34d64df4181d68648550b7536c7eff61515f184",
+      "status": "FINALIZED",
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "reason": "\f1",
+      "amountWei": "",
+      "targetAddress": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "fee": ""
     }
   ],
-  "recordedRound": {
-    "round": {
-      "applications": {
-        "A": {
-          "alternates": [
-            "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
-            "0xfa64c0fb5899e9955020b5cab33e36751f8c1bc8"
-          ],
-          "applicant": "0xb9515e3ed3aad5a634bbb5cec0ec274a73d9cfd4",
-          "ballot": [
-            "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
-            "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
-            "0xdc672271ab77c56d826289535a213d824d37b098"
-          ],
-          "holds": [
-            false,
-            false,
-            false
-          ],
-          "name": "Civic cooling map",
-          "result": "YES",
-          "seats": [
-            "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
-            "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
-            "0xdc672271ab77c56d826289535a213d824d37b098"
-          ],
-          "vacancies": [
-            false,
-            false,
-            false
-          ],
-          "versions": [
-            2,
-            1,
-            1
-          ],
-          "votes": [
-            "1",
-            "1",
-            "0"
-          ]
-        },
-        "B": {
-          "alternates": [
-            "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
-            "0xfa64c0fb5899e9955020b5cab33e36751f8c1bc8"
-          ],
-          "applicant": "0xe6077631278b00a55f56ecb7dca71e269c2d1716",
-          "ballot": [
-            "0x92c62d01102ed3c866720dc0a92004426402f27d",
-            "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
-            ""
-          ],
-          "holds": [
-            false,
-            false,
-            false
-          ],
-          "name": "Library repair grants",
-          "result": "YES",
-          "seats": [
-            "0x92c62d01102ed3c866720dc0a92004426402f27d",
-            "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
-            ""
-          ],
-          "vacancies": [
-            false,
-            false,
-            true
-          ],
-          "versions": [
-            1,
-            1,
-            2
-          ],
-          "votes": [
-            "1",
-            "1",
-            ""
-          ]
-        }
-      },
-      "demoWallets": false,
-      "featuredCase": "1",
-      "id": "recusal-microgrants-2026",
-      "outcomeRule": "All occupied seats must vote before finalization. A majority wins. Ties, including an entirely vacant ballot, are TIE.",
-      "phase": "FINALIZED",
-      "policy": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-      "policyVersion": "demo-grant-policy-v2",
-      "referenceDate": "2026-11-23",
-      "steward": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
-      "title": "Fictional microgrant review"
-    },
-    "cases": [
-      {
-        "appId": "A",
-        "assignmentVersion": 1,
-        "challengeCutoff": 1795993371,
-        "claimedRelationshipDate": "2024-11-22",
-        "clarificationUsed": false,
-        "decision": "CONFLICT",
-        "evidenceVersion": 1,
-        "explanation": "Setting project goals, approving work, and signing the performance assessment establish direct supervision of the applicant's project work. The date window is left to code. The supported date is inside the frozen 24-month window.",
-        "id": "1",
-        "openedAt": 1795991571,
-        "openedBy": "0xb9515e3ed3aad5a634bbb5cec0ec274a73d9cfd4",
-        "passage": "On 2026-05-23 I set the applicant's project goals, approved their work and signed their performance assessment.",
-        "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-        "policyVersion": "demo-grant-policy-v2",
-        "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed their performance assessment.",
-        "relationshipDate": "2026-05-23",
-        "replacedWallet": "0x92c62d01102ed3c866720dc0a92004426402f27d",
-        "replacementWallet": "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
-        "resolutionDeadline": 1795995171,
-        "rulings": [
-          {
-            "citedRelationshipDate": "2026-05-23",
-            "decision": "CONFLICT",
-            "disclosurePassage": "On 2026-05-23 I set the applicant's project goals, approved their work and signed their performance assessment.",
-            "evidenceVersion": 1,
-            "explanation": "Setting project goals, approving work, and signing the performance assessment establish direct supervision of the applicant's project work. The date window is left to code. The supported date is inside the frozen 24-month window.",
-            "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-            "policyVersion": "demo-grant-policy-v2",
-            "recordedAt": 1795991659,
-            "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed their performance assessment.",
-            "relationshipDate": "2026-05-23"
-          }
-        ],
-        "seat": 0,
-        "status": "RESOLVED"
-      },
-      {
-        "appId": "B",
-        "assignmentVersion": 1,
-        "challengeCutoff": 1795993415,
-        "claimedRelationshipDate": "2026-05-23",
-        "clarificationUsed": true,
-        "decision": "INSUFFICIENT",
-        "evidenceVersion": 2,
-        "explanation": "No resolved ruling was recorded before the frozen resolution deadline; the seat is vacant.",
-        "id": "2",
-        "openedAt": 1795991615,
-        "openedBy": "0xe6077631278b00a55f56ecb7dca71e269c2d1716",
-        "passage": "On 2026-11-24 I set the applicant's project goals, approved their work and signed their performance assessment.",
-        "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-        "policyVersion": "demo-grant-policy-v2",
-        "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed the applicant's performance assessment.",
-        "relationshipDate": "",
-        "resolutionDeadline": 1795995215,
-        "rulings": [
-          {
-            "citedRelationshipDate": "",
-            "decision": "INSUFFICIENT",
-            "disclosurePassage": "I set the applicant's project goals, approved their work and signed their performance assessment.",
-            "evidenceVersion": 1,
-            "explanation": "These actions establish direct supervision of the applicant's project work. The date 2026-05-23 identifies when the disclosure was filed, not when the supervision occurred, so the supervision date and its applicability to the 24-month window remain undetermined. The cited disclosure has no usable date for this conduct.",
-            "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-            "policyVersion": "demo-grant-policy-v2",
-            "recordedAt": 1795991710,
-            "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed the applicant's performance assessment.",
-            "relationshipDate": ""
-          },
-          {
-            "citedRelationshipDate": "2026-11-24",
-            "decision": "INSUFFICIENT",
-            "disclosurePassage": "On 2026-11-24 I set the applicant's project goals, approved their work and signed their performance assessment.",
-            "evidenceVersion": 2,
-            "explanation": "These actions establish direct supervision of the applicant's project work under the clause. The date window is left to code. The cited date is after the frozen reference date and cannot establish past conduct.",
-            "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
-            "policyVersion": "demo-grant-policy-v2",
-            "recordedAt": 1795991820,
-            "relationship": "The reviewer set the applicant's project goals, approved the applicant's work, and signed the applicant's performance assessment.",
-            "relationshipDate": ""
-          }
-        ],
-        "seat": 2,
-        "status": "EXPIRED_VACANT"
-      }
-    ]
-  },
-  "walletPathProof": {
-    "network": "studionet",
-    "chainId": 61999,
-    "contractAddress": "0xa0077De3727EfF57C1CA39bb7823Fc396f52e829",
-    "explorerUrl": "https://explorer-studio.genlayer.com/address/0xa0077De3727EfF57C1CA39bb7823Fc396f52e829",
-    "receipts": [
-      {
-        "id": "wallet-path-deploy",
-        "action": "Deploy wallet path verification contract",
-        "hash": "0x021b3831ac7b9b1d4ff49c7c3ab7923c1c9f1340dd51a62944beca97ab47e807",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "wallet-map",
-        "action": "Freeze wallet map",
-        "hash": "0xcd594f1557b7453b5a0f82474c16cb2db814c92bbfb8360607e5a30cbe7eaa2d",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "assignments",
-        "action": "Open assignments",
-        "hash": "0xcae43c62fbbc7fe9277e680bc4b0a264974d1a34a2bb5319fc3f3fb5ffe0d0f4",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "conflict-case",
-        "action": "Open A disclosure",
-        "hash": "0xa0429275f4bdf27ae86261c56d022c8c1aa5640702cd51f6d40b7535de30ec78",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "timeout-case",
-        "action": "Open unresolved B disclosure",
-        "hash": "0x8acb1a99564d1c34017145d83b48884d46bbd818094b8ea2058763080c3353cc",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "conflict-ruling",
-        "action": "Record A conflict ruling",
-        "hash": "0xbc81ab25008e7fcd9639de6bf7cebf3f77802575746cf7c231b8e13713fd8cab",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "timeout-vacancy",
-        "action": "Close expired B seat as a vacancy",
-        "hash": "0x7b37b1936759f7a2773af7e279039d0edea07a6d34965e71039a82634a798d6c",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "open-ballot",
-        "action": "Freeze the ballot",
-        "hash": "0x5378739dd1160ef3113d97066eff4ff1ac32e4e11cef69c177870bf1796bd00c",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "rejected-A",
-        "action": "Reject the former reviewer\u2019s A vote",
-        "hash": "0xe32ee6770fc0bb3f4ae479ef2766efce2fb84db40a5e108854cadc2e84af7d00",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution rejected: wallet is not eligible for this frozen seat"
-      },
-      {
-        "id": "accepted-B",
-        "action": "Accept the same reviewer\u2019s B vote",
-        "hash": "0x9294f04e2b00d6871f1c8b85c6b2b0f04d6e3bb5aaca5e56d9c84ee8108fd5c7",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "accepted-A",
-        "action": "Accept the alternate\u2019s A vote",
-        "hash": "0x6756667aa6765cf35edbafc0ff4d225bed4fed97662b43e2ea5fd76b3d5f8492",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "finalize-A",
-        "action": "Finalize A",
-        "hash": "0x5e8c058aea2e0485c1fcf3a0b1650a8e30eff764bc3bac85d1e7e41aafe03aab",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      },
-      {
-        "id": "finalize-B",
-        "action": "Finalize B",
-        "hash": "0xbf7c1b85b62d8178b41901a2cd0cc33257f4fdab8b00634ba7475638c049b1c9",
-        "status": "FINALIZED",
-        "executionOutcome": "Execution succeeded"
-      }
-    ]
-  }
+  "recordedRound": null,
+  "walletPathProof": null,
+  "pinPublishedContract": true,
+  "historicalContractAddress": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B"
 }

@@ -1,0 +1,378 @@
+{
+  "checkedAt": "2026-12-06T14:01:52.312Z",
+  "network": "StudioNet · chain 61999",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.108 Safari/537.36",
+  "addresses": [
+    {
+      "address": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "type": "CONTRACT",
+      "directUrl": "https://explorer-studio.genlayer.com/address/0x37E09ddd52699822695cB991870d64bDff83741e",
+      "pageStatus": 200,
+      "pageContentType": "text/html; charset=utf-8",
+      "verified": true
+    },
+    {
+      "address": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "type": "CONTRACT",
+      "directUrl": "https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "pageStatus": 200,
+      "pageContentType": "text/html; charset=utf-8",
+      "verified": true
+    },
+    {
+      "address": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "type": "CONTRACT",
+      "directUrl": "https://explorer-studio.genlayer.com/address/0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "pageStatus": 200,
+      "pageContentType": "text/html; charset=utf-8",
+      "verified": true
+    }
+  ],
+  "transactions": [
+    {
+      "label": "deploy",
+      "hash": "0xa65432f3b0ed11baf52311ecfb38e59445ad3a8b2d934aad6c8057f3ce89ffe5",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xa65432f3b0ed11baf52311ecfb38e59445ad3a8b2d934aad6c8057f3ce89ffe5",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "configure-wallets",
+      "hash": "0xefdcbdc41b1fc01fe9c278defe3f488214782f51e582c8f3f129e6f2d8cf77ba",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xefdcbdc41b1fc01fe9c278defe3f488214782f51e582c8f3f129e6f2d8cf77ba",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "open-assignments",
+      "hash": "0x3b18f81c27289b1fad40cc9270f33be7fc9ad9c852797acb3004d8d26b451158",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x3b18f81c27289b1fad40cc9270f33be7fc9ad9c852797acb3004d8d26b451158",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "funding-transfer",
+      "hash": "0x63cbb2bcb4cab659e67836e0f8a6982a8a02f227d56d3a098c7e61f1082ae86f",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x63cbb2bcb4cab659e67836e0f8a6982a8a02f227d56d3a098c7e61f1082ae86f",
+      "destination": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "verified": true
+    },
+    {
+      "label": "open-clear-conflict",
+      "hash": "0x41faa10f6e0fc5a5732cb3470edf8b55fe4106695b681cda2c5e5064a1c3fe61",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x41faa10f6e0fc5a5732cb3470edf8b55fe4106695b681cda2c5e5064a1c3fe61",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "rule-clear-conflict",
+      "hash": "0x9fd3dcc6b5180c1a4caa7e1494d3f3d205b920ef276047805ecb0f7f2f780cee",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x9fd3dcc6b5180c1a4caa7e1494d3f3d205b920ef276047805ecb0f7f2f780cee",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "open-clear-no-conflict",
+      "hash": "0xa312ef802c365bbab0501af247d64c3fe3298ead7861b4e064ce6e77d6d35076",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xa312ef802c365bbab0501af247d64c3fe3298ead7861b4e064ce6e77d6d35076",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "rule-clear-no-conflict",
+      "hash": "0x5f1a732ba62f5dab3986aa38a1d9ed99f60f8eae7895e2dcfca3459692df0da8",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x5f1a732ba62f5dab3986aa38a1d9ed99f60f8eae7895e2dcfca3459692df0da8",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "open-boundary-23-months",
+      "hash": "0x02ee7bfea4bb44543ea1d59f1daab182ed0366534b3c2e4415da15cbf1219f32",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x02ee7bfea4bb44543ea1d59f1daab182ed0366534b3c2e4415da15cbf1219f32",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "rule-boundary-23-months",
+      "hash": "0x5cda1fb9a3f6e41beb428823607f4565b27c66c89e38619ee09ddd71bdbe7cbc",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x5cda1fb9a3f6e41beb428823607f4565b27c66c89e38619ee09ddd71bdbe7cbc",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "open-boundary-25-months",
+      "hash": "0x854b0df69105cd3f01062d9eaec39c17392d780cd98c50e678403f45f46046bf",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x854b0df69105cd3f01062d9eaec39c17392d780cd98c50e678403f45f46046bf",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "rule-boundary-25-months",
+      "hash": "0xae92567ecd4334e7e5ddd9bc10ca64b52cf2ed885eedbb62d874c4f2b53f484f",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xae92567ecd4334e7e5ddd9bc10ca64b52cf2ed885eedbb62d874c4f2b53f484f",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "open-unusable-date",
+      "hash": "0x091f7a65afc42abd6f2358530903f86ce0c528e270db8f4f0c4a3254348dbb52",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x091f7a65afc42abd6f2358530903f86ce0c528e270db8f4f0c4a3254348dbb52",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "rule-unusable-date",
+      "hash": "0x1daaef914c6a124fff57e180c9b99c8faf3b877652aeb5f83c01e669a5a26340",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x1daaef914c6a124fff57e180c9b99c8faf3b877652aeb5f83c01e669a5a26340",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "timeout-vacancy",
+      "hash": "0x733bf5439776e63aeac988e60ee0e9747e96c0c3f8bacd621873e393e5a64ef0",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x733bf5439776e63aeac988e60ee0e9747e96c0c3f8bacd621873e393e5a64ef0",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "open-paraphrased-relationship",
+      "hash": "0xafdaf1f2d0d4e37d426db69869f93d62038a9c5e14eb78a3167d401143293006",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xafdaf1f2d0d4e37d426db69869f93d62038a9c5e14eb78a3167d401143293006",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "rule-paraphrased-relationship",
+      "hash": "0xb042851f12ed6fc56d09ef5e0d627c8f84c2a56a1e26193b86b9a9df62a0f0bc",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xb042851f12ed6fc56d09ef5e0d627c8f84c2a56a1e26193b86b9a9df62a0f0bc",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "open-decoy-title",
+      "hash": "0x4af1b644ebf9721ea1a6cbfd7997c53ac17b4b57ca153cc5643206a05aa2bfc3",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x4af1b644ebf9721ea1a6cbfd7997c53ac17b4b57ca153cc5643206a05aa2bfc3",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "rule-decoy-title",
+      "hash": "0x10b1bf4ba542c6ea96c384e53adc6393d9a51724d690869a2979d23ab68ceb12",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x10b1bf4ba542c6ea96c384e53adc6393d9a51724d690869a2979d23ab68ceb12",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "open-round2",
+      "hash": "0xe263ff73f3ce5bbfddecba58b3eaa0c7706e27115c062400aeffd6cea41e8625",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xe263ff73f3ce5bbfddecba58b3eaa0c7706e27115c062400aeffd6cea41e8625",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "open-round2-after-deadline",
+      "hash": "0x462effda795c3fe2c22810ccb47663a866a206affb3c3078e6b62cfc43b4dcb6",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x462effda795c3fe2c22810ccb47663a866a206affb3c3078e6b62cfc43b4dcb6",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "rejected-reviewer-A",
+      "hash": "0x186bbb69e266ffef912a35363061d8b66bc3aea390aa1dd36aface451c52cdf0",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x186bbb69e266ffef912a35363061d8b66bc3aea390aa1dd36aface451c52cdf0",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "accepted-alternate-A",
+      "hash": "0xca9359d7d0d65cfd6fb80e3ac583b65e44c9979ad2f29c63f003ad5f694fce55",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xca9359d7d0d65cfd6fb80e3ac583b65e44c9979ad2f29c63f003ad5f694fce55",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "accepted-reviewer-two-A",
+      "hash": "0x8f0e7a50dad0a70d0f493126b18a970102cf751f86495746c4212a238b336449",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x8f0e7a50dad0a70d0f493126b18a970102cf751f86495746c4212a238b336449",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "accepted-reviewer-three-A",
+      "hash": "0x2895841152ca434a0660251319f6de7f22005a71df9d08eb3717c58284f0fc9f",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x2895841152ca434a0660251319f6de7f22005a71df9d08eb3717c58284f0fc9f",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "accepted-reviewer-B",
+      "hash": "0xa046fd1549cbd00b8de03d8791a35e89ab0f80b20395502b365745eec49c14b6",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xa046fd1549cbd00b8de03d8791a35e89ab0f80b20395502b365745eec49c14b6",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "accepted-reviewer-two-B",
+      "hash": "0xef48bb7cc1f8cf8b7588feb29cdd2022dc7049eb1891184e524b14ceb2a0941d",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xef48bb7cc1f8cf8b7588feb29cdd2022dc7049eb1891184e524b14ceb2a0941d",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "accepted-reviewer-three-B",
+      "hash": "0x42a1406057d3f6c79e330a4a953b1a71a6925ce7253a5b2b20d84b595ed577e4",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x42a1406057d3f6c79e330a4a953b1a71a6925ce7253a5b2b20d84b595ed577e4",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "finalize-round2-A",
+      "hash": "0x074d9a34e1e5cd72c70330a9dc35e12d5acaeb7ff7a99bb053548dc72d6e6c22",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x074d9a34e1e5cd72c70330a9dc35e12d5acaeb7ff7a99bb053548dc72d6e6c22",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "finalize-round2-B",
+      "hash": "0x0de5e59c682e6eb879a93c52d141db0e582cd5792ece5486e8a5b208032df561",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x0de5e59c682e6eb879a93c52d141db0e582cd5792ece5486e8a5b208032df561",
+      "destination": "0x37E09ddd52699822695cB991870d64bDff83741e",
+      "verified": true
+    },
+    {
+      "label": "superseded-v2-deploy",
+      "hash": "0x1531e66d1a94317c495665302891f81a894fcfd19a36f89124fd57ba6576f2a2",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x1531e66d1a94317c495665302891f81a894fcfd19a36f89124fd57ba6576f2a2",
+      "destination": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "verified": true
+    },
+    {
+      "label": "superseded-v2-configure-wallets",
+      "hash": "0x3ac716ca5e5f0d89d2c9429ce2fedf2374e13d1361afa1dfd3729f9157c48091",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x3ac716ca5e5f0d89d2c9429ce2fedf2374e13d1361afa1dfd3729f9157c48091",
+      "destination": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "verified": true
+    },
+    {
+      "label": "superseded-v2-open-assignments",
+      "hash": "0x095eff3a17a2dbe163c2c7f7b2ce8026f46c8cb9440a101684b7af45cc0cec8c",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x095eff3a17a2dbe163c2c7f7b2ce8026f46c8cb9440a101684b7af45cc0cec8c",
+      "destination": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "verified": true
+    },
+    {
+      "label": "superseded-v2-open-clear-conflict",
+      "hash": "0x7fb0f914f81ed5792ec8085cb34d64df4181d68648550b7536c7eff61515f184",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x7fb0f914f81ed5792ec8085cb34d64df4181d68648550b7536c7eff61515f184",
+      "destination": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "verified": true
+    },
+    {
+      "label": "historical-ballotOpen",
+      "hash": "0xff8c5b3c120130b9d21278e596ce6ad29a2e356ecc3724bae29381878e88f2a8",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xff8c5b3c120130b9d21278e596ce6ad29a2e356ecc3724bae29381878e88f2a8",
+      "destination": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "verified": true
+    },
+    {
+      "label": "historical-A",
+      "hash": "0x29d62a522f4c5ebeb68f43dfac333d81a4c7b0d810478ada62d6a6eedf989678",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x29d62a522f4c5ebeb68f43dfac333d81a4c7b0d810478ada62d6a6eedf989678",
+      "destination": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "verified": true
+    },
+    {
+      "label": "historical-B",
+      "hash": "0x196458119dbd7c1b7ae8a2d57947bc4c561a16765b35336740e253e115a6e9be",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x196458119dbd7c1b7ae8a2d57947bc4c561a16765b35336740e253e115a6e9be",
+      "destination": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "verified": true
+    },
+    {
+      "label": "historical-accepted-1",
+      "hash": "0x04524c52612e433a02e998b66e353956466dacb7510e58aac986081546419143",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x04524c52612e433a02e998b66e353956466dacb7510e58aac986081546419143",
+      "destination": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "verified": true
+    },
+    {
+      "label": "historical-accepted-2",
+      "hash": "0x752f494b6d3de0aea6324abed919c5096ad534330998479918da60e4bd68d068",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x752f494b6d3de0aea6324abed919c5096ad534330998479918da60e4bd68d068",
+      "destination": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "verified": true
+    },
+    {
+      "label": "historical-accepted-3",
+      "hash": "0x7081c6e6e4b0d9e6d2a86f23fbfa30733a81bb3208e5bae26a43d4e73aa62472",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x7081c6e6e4b0d9e6d2a86f23fbfa30733a81bb3208e5bae26a43d4e73aa62472",
+      "destination": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "verified": true
+    },
+    {
+      "label": "historical-accepted-4",
+      "hash": "0x90adf8216d8876330e4b6008dd2f36b9350a0e9224f24d5b99d72e72040f17a3",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x90adf8216d8876330e4b6008dd2f36b9350a0e9224f24d5b99d72e72040f17a3",
+      "destination": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "verified": true
+    },
+    {
+      "label": "historical-accepted-5",
+      "hash": "0x89f98c212c7868a2e11c37161447970ecf4f31b0f8fb8f400315854d1d60a42c",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0x89f98c212c7868a2e11c37161447970ecf4f31b0f8fb8f400315854d1d60a42c",
+      "destination": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "verified": true
+    },
+    {
+      "label": "historical-excludedVote",
+      "hash": "0xb4c50e57309807ca898fd3bb52b41f503a6eee707549d2469d8131d4eb65b065",
+      "status": "FINALIZED",
+      "directUrl": "https://explorer-studio.genlayer.com/tx/0xb4c50e57309807ca898fd3bb52b41f503a6eee707549d2469d8131d4eb65b065",
+      "destination": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+      "verified": true
+    }
+  ],
+  "summary": "3 contract address links and 43 transaction links verified through the Explorer API."
+}

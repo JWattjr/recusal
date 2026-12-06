@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A wallet-free Recusal case file: frozen clause, disclosure evidence, date window, conflict-register entry, receipts, and ballot impact." />
+    <title>Ruling case file — Recusal</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./docket.css" />
+    <script src="./vendor/genlayer.js"></script>
+    <script type="module" src="./case-page.js"></script>
+  </head>
+  <body class="case-file-page">
+    <a class="skip-link" href="#main">Skip to case file</a>
+    <header class="site-header"><a class="wordmark" href="./docket.html"><span class="seal" aria-hidden="true">R</span><span>Conflict Docket</span></a><nav aria-label="Case navigation"><a href="./docket.html">All cases</a><a href="./docket-audit.html">Independent audit</a></nav><a class="button button-outline" id="contractExplorer" href="#" target="_blank" rel="noopener">StudioNet contract ↗</a></header>
+    <main id="main">
+      <section class="case-hero"><div><p class="dateline"><span>PUBLIC CASE FILE</span><span class="dateline-rule"></span><span id="caseNumber">Reading case</span></p><h1 id="caseTitle">Ruling<br /><em>under review.</em></h1><p id="caseSubhead">Reading the finalized contract record and its cited evidence.</p></div><a class="button button-outline" href="./docket.html">← Return to docket</a></section>
+      <div class="case-detail-grid">
+        <section class="case-panel"><span class="case-label">Frozen policy clause · <span id="policyVersion"></span></span><p id="policyClause"></p><span class="case-label">Validator-agreed disclosure passage</span><blockquote id="disclosurePassage" class="case-passage"></blockquote></section>
+        <section class="case-panel"><span class="case-label" id="rulingLabel">Consensus-recorded ruling</span><h2 id="verdict" class="case-decision">Loading</h2><p><strong>Relationship established</strong><br /><span id="relationship"></span></p><p><strong>Validator explanation</strong><br /><span id="explanation"></span></p><p><strong>Relationship date</strong><br /><span id="relationshipDate"></span></p><div class="case-comparison"><div><span class="case-label">24-month cutoff</span><strong id="cutoffDate"></strong></div><div><span class="case-label">Comparison</span><strong id="comparison"></strong></div></div></section>
+      </div>
+      <section class="case-panel"><span class="case-label">Frozen case deadlines · UTC</span><p><strong>Challenge cutoff:</strong> <span id="challengeCutoff"></span></p><p><strong>Resolution deadline:</strong> <span id="resolutionDeadline"></span></p></section>
+      <section class="case-panel"><span class="case-label">ConflictRegister entry</span><h2>Recorded relationship scope</h2><div id="registerEntry"></div><p id="quoteHash"></p></section>
+      <section class="case-section docket-section"><div class="docket-section-head"><div><p class="section-kicker">Before → after</p><h2>Ballot and tally impact</h2></div><p id="impactNote" class="docket-section-intro"></p></div><div id="tallyImpact" class="case-impact"></div><div id="rosterImpact" class="docket-table-wrap"></div></section>
+      <section class="case-panel"><span class="case-label">Recorded receipts</span><h2>Evidence links</h2><div id="caseReceipts" class="case-receipts"></div></section>
+      <section class="case-panel" style="margin-top:16px"><span class="case-label">Current contract reads</span><p id="currentReads"></p></section>
+      <footer class="docket-footer"><span>Fictional example · no identity verification</span><span><a href="./docket.html">Conflict Docket</a> · <a href="./docket-audit.html">Audit</a></span></footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "network": "StudioNet",
+  "chainId": 61999,
+  "contractAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+  "status": "PASS",
+  "receiptCount": 34,
+  "checks": [
+    {
+      "label": "Every published receipt is FINALIZED",
+      "ok": true,
+      "detail": "34 published receipts reached FINALIZED."
+    },
+    {
+      "label": "Historical Round 1 audit keeps its six independent checks",
+      "ok": true,
+      "detail": "Round 1 passed 6 receipt and tally checks."
+    },
+    {
+      "label": "Historical Round 1 report matches its verified package",
+      "ok": true,
+      "detail": "The Round 1 report differs from the verified historical ballot package."
+    },
+    {
+      "label": "Both contract addresses are on StudioNet chain 61999",
+      "ok": true,
+      "detail": "Network id or one of the historical/current contract addresses differs from the evidence manifest."
+    },
+    {
+      "label": "Round 2 is FINALIZED and matches the current read",
+      "ok": true,
+      "detail": "Round 2 report differs from latest-final contract state or is not FINALIZED."
+    },
+    {
+      "label": "Ruling cases match current public contract reads",
+      "ok": true,
+      "detail": "One or more case records differ from current contract reads."
+    },
+    {
+      "label": "Register and eligibility reports match current reads",
+      "ok": true,
+      "detail": "The reported register or eligible reviewer list differs from current contract reads."
+    },
+    {
+      "label": "Published transaction references match the evidence manifest",
+      "ok": true,
+      "detail": "A transaction reference was altered, omitted, or replaced in the report."
+    },
+    {
+      "label": "Destinations, signers, calls, and execution results match receipts",
+      "ok": true,
+      "detail": "32 decoded StudioNet calls match their recorded submitter and arguments."
+    },
+    {
+      "label": "ConflictRegister recusal is scoped to application A",
+      "ok": true,
+      "detail": "The conflicted reviewer is replaced on A and remains eligible on B."
+    },
+    {
+      "label": "Round 2 tallies recompute from counted and rejected receipts",
+      "ok": true,
+      "detail": "A 2–1; B 2–1. The former reviewer’s A receipt is excluded after execution rejection."
+    },
+    {
+      "label": "Each disclosure has a majority-agreed ruling receipt",
+      "ok": true,
+      "detail": "7 disclosure rulings are present in the ConflictRegister workflow."
+    },
+    {
+      "label": "A timed-out seat is closed vacant after its frozen deadline",
+      "ok": true,
+      "detail": "1 timeout vacancy is recorded; the timeout receipt is FINALIZED."
+    }
+  ],
+  "errors": [],
+  "checkedAt": "2026-12-06T14:01:45.817Z"
+}

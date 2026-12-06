@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A public, wallet-free conflict docket with validator rulings, scoped assignments, two-round ballot receipts, and independently recomputed results." />
+    <title>Conflict Docket — Recusal</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./docket.css" />
+    <script src="./vendor/genlayer.js"></script>
+    <script type="module" src="./docket-page.js"></script>
+  </head>
+  <body class="docket-page">
+    <a class="skip-link" href="#main">Skip to docket</a>
+    <header class="site-header">
+      <a class="wordmark" href="./"><span class="seal" aria-hidden="true">R</span><span>Recusal</span></a>
+      <nav aria-label="Main navigation"><a class="active-nav" href="./docket.html">Conflict Docket</a><a href="./docket-audit.html">Independent audit</a><a href="./">Project home</a></nav>
+      <a class="button button-outline" id="contractExplorer" href="#" target="_blank" rel="noopener">StudioNet contract ↗</a>
+    </header>
+    <main id="main">
+      <section class="docket-hero">
+        <div>
+          <p class="dateline"><span>FICTIONAL MICROGRANT ROUND</span><span class="dateline-rule"></span><span>StudioNet · chain 61999</span></p>
+          <h1>Conflict<br /><em>Docket.</em></h1>
+          <p>Every ruling is tied to a frozen clause, a validator-agreed disclosure passage, a supported relationship date, and an application-scoped register entry. Round 2 is rebuilt from that register, then checked against its receipts.</p>
+          <div class="docket-tools"><a class="button button-dark" href="./docket-audit.html">Inspect the independent audit ↗</a><a class="button button-outline" href="#case-files">Browse case files</a></div>
+        </div>
+        <div class="docket-stamp" aria-label="Fictional disclosure record"><span>PUBLIC RECORD</span><strong>ROUND 02</strong><span>NO WALLET NEEDED</span></div>
+      </section>
+      <section class="docket-section" aria-labelledby="stateTitle">
+        <div class="docket-section-head"><div><p class="section-kicker">Current contract reads</p><h2 id="stateTitle">The live record,<br /><em>as read now.</em></h2></div><span id="liveStatus" class="docket-status">Reading StudioNet</span></div>
+        <p id="readSummary" class="docket-section-intro">Loading the published Conflict Docket and historical first-round baseline.</p>
+        <div class="docket-grid" id="roundSummary"></div>
+      </section>
+      <section class="docket-section" id="case-files" aria-labelledby="caseTitle">
+        <div class="docket-section-head"><div><p class="section-kicker">Seven fictional disclosures</p><h2 id="caseTitle">Open a case file.</h2></div><p class="docket-section-intro">Each record opens directly without connecting a wallet and shows the exact evidence, date comparison, register entry, receipts, and before/after ballot totals.</p></div>
+        <div id="caseList" class="docket-case-list"><p>Loading case records…</p></div>
+      </section>
+      <section class="docket-section" aria-labelledby="rosterTitle">
+        <div class="docket-section-head"><div><p class="section-kicker">Round comparison</p><h2 id="rosterTitle">The register changes<br /><em>one application seat.</em></h2></div><p class="docket-section-intro">The previous reviewer remains on B. The A replacement is selected from the same application’s eligible pool.</p></div>
+        <div id="rosterComparison" class="docket-table-wrap"><p>Loading frozen and reassigned rosters…</p></div>
+      </section>
+      <section class="docket-section" aria-labelledby="receiptTitle">
+        <div class="docket-section-head"><div><p class="section-kicker">Recorded receipts</p><h2 id="receiptTitle">Actions that reached consensus.</h2></div><p class="docket-section-intro">Transaction receipts are listed separately from the current contract reads above. A rejected transaction is labeled with its observed execution result.</p></div>
+        <ul id="receiptList" class="receipt-list"><li>Loading recorded receipts…</li></ul>
+      </section>
+      <footer class="docket-footer"><span>All applicants, reviewers, events, and disclosures are fictional.</span><span><a href="./docket-audit.html">Run the wallet-free audit</a> · <a href="../docs/PROOF_MANIFEST.md">Proof manifest</a></span></footer>
+    </main>
+  </body>
+</html>

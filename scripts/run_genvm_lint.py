@@ -12,4 +12,7 @@ candidates = [shutil.which(name), str(Path(site.getusersitepackages()).parent / 
 binary = next((item for item in candidates if item and Path(item).is_file()), None)
 if not binary:
     raise SystemExit('genvm-lint not found. Install requirements-dev.txt first.')
-raise SystemExit(subprocess.call([binary, 'check', 'contracts/recusal.py', '--json']))
+for contract in ('contracts/recusal.py', 'contracts/conflict_docket.py'):
+    result = subprocess.call([binary, 'check', contract, '--json'])
+    if result:
+        raise SystemExit(result)

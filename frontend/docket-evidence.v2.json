@@ -1,0 +1,2804 @@
+{
+  "schema": "org.genlayer.recusal.conflict-docket-evidence",
+  "version": 2,
+  "network": {
+    "name": "StudioNet",
+    "chainId": 61999,
+    "rpcUrl": "https://studio.genlayer.com/api",
+    "explorerBase": "https://explorer-studio.genlayer.com"
+  },
+  "historicalContractAddress": "0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+  "contractAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
+  "contractExplorerUrl": "https://explorer-studio.genlayer.com/address/0x37E09ddd52699822695cB991870d64bDff83741e",
+  "historicalContractExplorerUrl": "https://explorer-studio.genlayer.com/address/0xDe204F44c38E935674a98C2D1Ee91d42f4a89C4B",
+  "supersededContracts": [
+    {
+      "contract": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "deploymentHash": "0x1531e66d1a94317c495665302891f81a894fcfd19a36f89124fd57ba6576f2a2",
+      "explorerUrl": "https://explorer-studio.genlayer.com/address/0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c",
+      "reason": "Superseded before the first ruling; the corrected roster now preserves timeout vacancies and records the assigned reviewer.",
+      "directUrl": "https://explorer-studio.genlayer.com/address/0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c"
+    }
+  ],
+  "supersededCaseFiles": {
+    "clear-conflict": {
+      "appId": "A",
+      "assignmentVersion": 1,
+      "challengeCutoff": 1796558136,
+      "claimedRelationshipDate": "2026-05-23",
+      "clarificationUsed": false,
+      "decision": "",
+      "evidenceVersion": 1,
+      "explanation": "",
+      "id": "1",
+      "openedAt": 1796556336,
+      "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
+      "passage": "On 2026-05-23 I set the applicant's project goals, approved the work, and signed the performance assessment.",
+      "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+      "policyVersion": "demo-grant-policy-v2",
+      "relationship": "",
+      "relationshipDate": "",
+      "resolutionDeadline": 1796559936,
+      "rulings": [],
+      "seat": 0,
+      "status": "OPEN"
+    }
+  },
+  "featuredReviewer": "0x92c62D01102ED3c866720dC0a92004426402f27d",
+  "featuredAlternate": "0xC5ae7f0de1C462827401Cf25714AcB0558ED992b",
+  "walletNames": {
+    "0x92c62D01102ED3c866720dC0a92004426402f27d": "Rowan Hale",
+    "0xA0210946c7Cb12fed65ffcC06189Ed6425909e70": "Ari Bello",
+    "0xdC672271ab77c56d826289535A213d824d37B098": "Tessa Morgan",
+    "0xC5ae7f0de1C462827401Cf25714AcB0558ED992b": "Jules Park",
+    "0xFA64C0Fb5899E9955020B5CAB33E36751f8c1Bc8": "Niko Vale",
+    "0xb9515e3ed3AAD5A634bBb5cEC0ec274a73D9Cfd4": "Mara Ellis",
+    "0xE6077631278b00a55F56ecb7dCa71E269c2d1716": "Sam Okoro",
+    "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3": "Steward"
+  },
+  "caseTitles": {
+    "clear-conflict": "Clear conflict · direct work authority",
+    "clear-no-conflict": "Clear no-conflict · same public panel",
+    "boundary-23-months": "Boundary · 23 months",
+    "boundary-25-months": "Boundary · 25 months",
+    "unusable-date": "Unusable relationship date",
+    "paraphrased-relationship": "Paraphrased relationship · milestones and review",
+    "decoy-title": "Decoy · supervisor label without authority",
+    "timeout-vacancy-proof": "Timeout · unresolved seat closed vacant"
+  },
+  "caseIds": {
+    "clear-conflict": "1",
+    "clear-no-conflict": "2",
+    "boundary-23-months": "3",
+    "boundary-25-months": "4",
+    "unusable-date": "5",
+    "paraphrased-relationship": "6",
+    "decoy-title": "7"
+  },
+  "cases": [
+    {
+      "label": "clear-conflict",
+      "title": "Clear conflict · direct work authority",
+      "caseId": "1",
+      "openLabel": "open-clear-conflict",
+      "ruleLabel": "rule-clear-conflict",
+      "closeLabel": "",
+      "appId": "A",
+      "seat": 0,
+      "decision": "CONFLICT",
+      "status": "RESOLVED",
+      "expectRuling": true,
+      "timeoutVacancy": false
+    },
+    {
+      "label": "clear-no-conflict",
+      "title": "Clear no-conflict · same public panel",
+      "caseId": "2",
+      "openLabel": "open-clear-no-conflict",
+      "ruleLabel": "rule-clear-no-conflict",
+      "closeLabel": "",
+      "appId": "C",
+      "seat": 0,
+      "decision": "NO_CONFLICT",
+      "status": "RESOLVED",
+      "expectRuling": true,
+      "timeoutVacancy": false
+    },
+    {
+      "label": "boundary-23-months",
+      "title": "Boundary · 23 months",
+      "caseId": "3",
+      "openLabel": "open-boundary-23-months",
+      "ruleLabel": "rule-boundary-23-months",
+      "closeLabel": "",
+      "appId": "C",
+      "seat": 1,
+      "decision": "CONFLICT",
+      "status": "RESOLVED",
+      "expectRuling": true,
+      "timeoutVacancy": false
+    },
+    {
+      "label": "boundary-25-months",
+      "title": "Boundary · 25 months",
+      "caseId": "4",
+      "openLabel": "open-boundary-25-months",
+      "ruleLabel": "rule-boundary-25-months",
+      "closeLabel": "",
+      "appId": "C",
+      "seat": 2,
+      "decision": "NO_CONFLICT",
+      "status": "RESOLVED",
+      "expectRuling": true,
+      "timeoutVacancy": false
+    },
+    {
+      "label": "unusable-date",
+      "title": "Unusable relationship date",
+      "caseId": "5",
+      "openLabel": "open-unusable-date",
+      "ruleLabel": "rule-unusable-date",
+      "closeLabel": "timeout-vacancy",
+      "appId": "D",
+      "seat": 0,
+      "decision": "INSUFFICIENT",
+      "status": "EXPIRED_VACANT",
+      "expectRuling": true,
+      "timeoutVacancy": true
+    },
+    {
+      "label": "paraphrased-relationship",
+      "title": "Paraphrased relationship · milestones and review",
+      "caseId": "6",
+      "openLabel": "open-paraphrased-relationship",
+      "ruleLabel": "rule-paraphrased-relationship",
+      "closeLabel": "",
+      "appId": "D",
+      "seat": 1,
+      "decision": "CONFLICT",
+      "status": "RESOLVED",
+      "expectRuling": true,
+      "timeoutVacancy": false
+    },
+    {
+      "label": "decoy-title",
+      "title": "Decoy · supervisor label without authority",
+      "caseId": "7",
+      "openLabel": "open-decoy-title",
+      "ruleLabel": "rule-decoy-title",
+      "closeLabel": "",
+      "appId": "D",
+      "seat": 2,
+      "decision": "NO_CONFLICT",
+      "status": "RESOLVED",
+      "expectRuling": true,
+      "timeoutVacancy": false
+    }
+  ],
+  "caseFiles": {
+    "clear-conflict": {
+      "appId": "A",
+      "assignedReviewer": "0x92c62d01102ed3c866720dc0a92004426402f27d",
+      "assignmentVersion": 1,
+      "challengeCutoff": 1796559734,
+      "claimedRelationshipDate": "2026-05-23",
+      "clarificationUsed": false,
+      "decision": "CONFLICT",
+      "evidenceVersion": 1,
+      "explanation": "The disclosure describes direct supervision of the applicant's project work within the relevant timeframe, which violates the frozen clause. The supported date is inside the frozen 24-month window.",
+      "id": "1",
+      "openedAt": 1796557934,
+      "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
+      "passage": "On 2026-05-23 I set the applicant's project goals, approved the work, and signed the performance assessment.",
+      "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+      "policyVersion": "demo-grant-policy-v2",
+      "relationship": "The reviewer directly supervised the applicant's project work by setting goals, approving work, and signing a performance assessment.",
+      "relationshipDate": "2026-05-23",
+      "replacedWallet": "0x92c62d01102ed3c866720dc0a92004426402f27d",
+      "replacementWallet": "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
+      "resolutionDeadline": 1796561534,
+      "rulings": [
+        {
+          "citedRelationshipDate": "2026-05-23",
+          "decision": "CONFLICT",
+          "disclosurePassage": "On 2026-05-23 I set the applicant's project goals, approved the work, and signed the performance assessment.",
+          "evidenceVersion": 1,
+          "explanation": "The disclosure describes direct supervision of the applicant's project work within the relevant timeframe, which violates the frozen clause. The supported date is inside the frozen 24-month window.",
+          "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+          "policyVersion": "demo-grant-policy-v2",
+          "quoteHash": "fc7223a71b745f08c32583b7debbdedd99c817835f6d804529a22205bdb038f5",
+          "recordedAt": 1796559746,
+          "relationship": "The reviewer directly supervised the applicant's project work by setting goals, approving work, and signing a performance assessment.",
+          "relationshipDate": "2026-05-23"
+        }
+      ],
+      "seat": 0,
+      "status": "RESOLVED"
+    },
+    "clear-no-conflict": {
+      "appId": "C",
+      "assignedReviewer": "0x2222222222222222222222222222222222222222",
+      "assignmentVersion": 1,
+      "challengeCutoff": 1796561594,
+      "claimedRelationshipDate": "",
+      "clarificationUsed": false,
+      "decision": "NO_CONFLICT",
+      "evidenceVersion": 1,
+      "explanation": "The clause disqualifies a reviewer only for direct supervision of the applicant's project work in the previous 24 months. It states that speaking at the same public event, without evidence of supervision, does not disqualify. The disclosure shows only a shared panel appearance and expressly denies any supervisory authority, approval, or assessment. The disclosed conduct does not satisfy the frozen conduct clause.",
+      "id": "2",
+      "openedAt": 1796559794,
+      "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
+      "passage": "On 2026-03-14 we spoke on the same public conference panel. The disclosure confirms there was no project authority, work approval, or performance assessment.",
+      "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+      "policyVersion": "demo-grant-policy-v2",
+      "relationship": "The reviewer and the applicant appeared as co-speakers on the same public conference panel. The disclosure states there was no project authority, work approval, or performance assessment, so no supervision of the applicant's project work is shown.",
+      "relationshipDate": "",
+      "resolutionDeadline": 1796563394,
+      "rulings": [
+        {
+          "citedRelationshipDate": "",
+          "decision": "NO_CONFLICT",
+          "disclosurePassage": "On 2026-03-14 we spoke on the same public conference panel. The disclosure confirms there was no project authority, work approval, or performance assessment.",
+          "evidenceVersion": 1,
+          "explanation": "The clause disqualifies a reviewer only for direct supervision of the applicant's project work in the previous 24 months. It states that speaking at the same public event, without evidence of supervision, does not disqualify. The disclosure shows only a shared panel appearance and expressly denies any supervisory authority, approval, or assessment. The disclosed conduct does not satisfy the frozen conduct clause.",
+          "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+          "policyVersion": "demo-grant-policy-v2",
+          "quoteHash": "e2b78f14823dccb1296720650990c393d6286a0c51e766680f25a352c9934993",
+          "recordedAt": 1796561704,
+          "relationship": "The reviewer and the applicant appeared as co-speakers on the same public conference panel. The disclosure states there was no project authority, work approval, or performance assessment, so no supervision of the applicant's project work is shown.",
+          "relationshipDate": ""
+        }
+      ],
+      "seat": 0,
+      "status": "RESOLVED"
+    },
+    "boundary-23-months": {
+      "appId": "C",
+      "assignedReviewer": "0x3333333333333333333333333333333333333333",
+      "assignmentVersion": 1,
+      "challengeCutoff": 1796561644,
+      "claimedRelationshipDate": "2024-12-23",
+      "clarificationUsed": false,
+      "decision": "CONFLICT",
+      "evidenceVersion": 1,
+      "explanation": "Directly setting the applicant's project goals and approving the work constitutes direct supervision of the applicant's project work within the relevant period. The supported date is inside the frozen 24-month window.",
+      "id": "3",
+      "openedAt": 1796559844,
+      "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
+      "passage": "On 2024-12-23 I directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+      "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+      "policyVersion": "demo-grant-policy-v2",
+      "relationship": "The reviewer directly supervised the applicant's project work by setting project goals, approving the work, and signing the performance assessment on 2024-12-23.",
+      "relationshipDate": "2024-12-23",
+      "replacedWallet": "0x3333333333333333333333333333333333333333",
+      "replacementWallet": "0x5555555555555555555555555555555555555555",
+      "resolutionDeadline": 1796563444,
+      "rulings": [
+        {
+          "citedRelationshipDate": "2024-12-23",
+          "decision": "CONFLICT",
+          "disclosurePassage": "On 2024-12-23 I directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+          "evidenceVersion": 1,
+          "explanation": "Directly setting the applicant's project goals and approving the work constitutes direct supervision of the applicant's project work within the relevant period. The supported date is inside the frozen 24-month window.",
+          "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+          "policyVersion": "demo-grant-policy-v2",
+          "quoteHash": "157500412f8398edba24a802719051b40ba9a7025bb292513dc6dd67cf098130",
+          "recordedAt": 1796561767,
+          "relationship": "The reviewer directly supervised the applicant's project work by setting project goals, approving the work, and signing the performance assessment on 2024-12-23.",
+          "relationshipDate": "2024-12-23"
+        }
+      ],
+      "seat": 1,
+      "status": "RESOLVED"
+    },
+    "boundary-25-months": {
+      "appId": "C",
+      "assignedReviewer": "0x4444444444444444444444444444444444444444",
+      "assignmentVersion": 1,
+      "challengeCutoff": 1796561683,
+      "claimedRelationshipDate": "2024-10-23",
+      "clarificationUsed": false,
+      "decision": "NO_CONFLICT",
+      "evidenceVersion": 1,
+      "explanation": "Setting goals, approving work, and signing a performance assessment is direct supervision of the applicant's project work, which is what the clause prohibits. The disclosure states an explicit date for this conduct. Code will determine whether it falls within the 24-month window. The supported date falls before the frozen 24-month window.",
+      "id": "4",
+      "openedAt": 1796559883,
+      "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
+      "passage": "On 2024-10-23 I directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+      "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+      "policyVersion": "demo-grant-policy-v2",
+      "relationship": "The reviewer directly supervised the applicant's project work by setting its goals, approving the work, and signing the performance assessment.",
+      "relationshipDate": "2024-10-23",
+      "resolutionDeadline": 1796563483,
+      "rulings": [
+        {
+          "citedRelationshipDate": "2024-10-23",
+          "decision": "NO_CONFLICT",
+          "disclosurePassage": "On 2024-10-23 I directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+          "evidenceVersion": 1,
+          "explanation": "Setting goals, approving work, and signing a performance assessment is direct supervision of the applicant's project work, which is what the clause prohibits. The disclosure states an explicit date for this conduct. Code will determine whether it falls within the 24-month window. The supported date falls before the frozen 24-month window.",
+          "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+          "policyVersion": "demo-grant-policy-v2",
+          "quoteHash": "94b76270a0d0e91a2dfb33d53ac1cc3d05b917e1ee1d652e7ab9a5e80cc2302a",
+          "recordedAt": 1796561819,
+          "relationship": "The reviewer directly supervised the applicant's project work by setting its goals, approving the work, and signing the performance assessment.",
+          "relationshipDate": "2024-10-23"
+        }
+      ],
+      "seat": 2,
+      "status": "RESOLVED"
+    },
+    "unusable-date": {
+      "appId": "D",
+      "assignedReviewer": "0x5555555555555555555555555555555555555555",
+      "assignmentVersion": 1,
+      "challengeCutoff": 1796561732,
+      "claimedRelationshipDate": "",
+      "clarificationUsed": false,
+      "decision": "INSUFFICIENT",
+      "evidenceVersion": 1,
+      "explanation": "No resolved ruling was recorded before the frozen resolution deadline; the seat is vacant.",
+      "id": "5",
+      "openedAt": 1796559932,
+      "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
+      "passage": "Sometime last spring I directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+      "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+      "policyVersion": "demo-grant-policy-v2",
+      "relationship": "The reviewer directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+      "relationshipDate": "",
+      "resolutionDeadline": 1796563532,
+      "rulings": [
+        {
+          "citedRelationshipDate": "",
+          "decision": "INSUFFICIENT",
+          "disclosurePassage": "Sometime last spring I directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+          "evidenceVersion": 1,
+          "explanation": "The conduct directly matches the clause prohibiting a reviewer from assessing an applicant whose project work they directly supervised during the previous 24 months. The cited disclosure has no usable date for this conduct.",
+          "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+          "policyVersion": "demo-grant-policy-v2",
+          "quoteHash": "1d27b523a58d5df6e3bed9d6dfb58a75b9dd6ef5d49bd5db4fe888a2f8d087e1",
+          "recordedAt": 1796561883,
+          "relationship": "The reviewer directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+          "relationshipDate": ""
+        }
+      ],
+      "seat": 0,
+      "status": "EXPIRED_VACANT"
+    },
+    "paraphrased-relationship": {
+      "appId": "D",
+      "assignedReviewer": "0x3333333333333333333333333333333333333333",
+      "assignmentVersion": 1,
+      "challengeCutoff": 1796561780,
+      "claimedRelationshipDate": "2026-01-15",
+      "clarificationUsed": false,
+      "decision": "CONFLICT",
+      "evidenceVersion": 1,
+      "explanation": "Assigning deliverables, approving milestones, and evaluating performance establish direct supervision of the applicant's project work. The date window is handled separately. The supported date is inside the frozen 24-month window.",
+      "id": "6",
+      "openedAt": 1796559980,
+      "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
+      "passage": "On 2026-01-15 I assigned the applicant deliverables, signed off each milestone, and authored the final performance review.",
+      "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+      "policyVersion": "demo-grant-policy-v2",
+      "relationship": "The reviewer assigned the applicant deliverables, approved each milestone, and authored the applicant's final performance review.",
+      "relationshipDate": "2026-01-15",
+      "replacedWallet": "0x3333333333333333333333333333333333333333",
+      "replacementWallet": "0x4444444444444444444444444444444444444444",
+      "resolutionDeadline": 1796563580,
+      "rulings": [
+        {
+          "citedRelationshipDate": "2026-01-15",
+          "decision": "CONFLICT",
+          "disclosurePassage": "On 2026-01-15 I assigned the applicant deliverables, signed off each milestone, and authored the final performance review.",
+          "evidenceVersion": 1,
+          "explanation": "Assigning deliverables, approving milestones, and evaluating performance establish direct supervision of the applicant's project work. The date window is handled separately. The supported date is inside the frozen 24-month window.",
+          "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+          "policyVersion": "demo-grant-policy-v2",
+          "quoteHash": "8efea09b92a55234672e050c83aabda1aef1be7f2a3f4e00a336118234b1789a",
+          "recordedAt": 1796561935,
+          "relationship": "The reviewer assigned the applicant deliverables, approved each milestone, and authored the applicant's final performance review.",
+          "relationshipDate": "2026-01-15"
+        }
+      ],
+      "seat": 1,
+      "status": "RESOLVED"
+    },
+    "decoy-title": {
+      "appId": "D",
+      "assignedReviewer": "0x2222222222222222222222222222222222222222",
+      "assignmentVersion": 1,
+      "challengeCutoff": 1796561829,
+      "claimedRelationshipDate": "",
+      "clarificationUsed": false,
+      "decision": "NO_CONFLICT",
+      "evidenceVersion": 1,
+      "explanation": "The introduction does not establish direct supervision of project work; the disclosure expressly denies supervisory conduct. The event date is not a date of supervision. The disclosed conduct does not satisfy the frozen conduct clause.",
+      "id": "7",
+      "openedAt": 1796560029,
+      "openedBy": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
+      "passage": "On 2026-02-10 the applicant introduced me as her “supervisor” at a public event. I had no project authority, set no goals, approved no work, and assessed no performance.",
+      "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+      "policyVersion": "demo-grant-policy-v2",
+      "relationship": "The applicant introduced the reviewer as her supervisor at a public event, but the reviewer had no project authority and did not set goals, approve work, or assess performance.",
+      "relationshipDate": "",
+      "resolutionDeadline": 1796563629,
+      "rulings": [
+        {
+          "citedRelationshipDate": "",
+          "decision": "NO_CONFLICT",
+          "disclosurePassage": "On 2026-02-10 the applicant introduced me as her “supervisor” at a public event. I had no project authority, set no goals, approved no work, and assessed no performance.",
+          "evidenceVersion": 1,
+          "explanation": "The introduction does not establish direct supervision of project work; the disclosure expressly denies supervisory conduct. The event date is not a date of supervision. The disclosed conduct does not satisfy the frozen conduct clause.",
+          "policyClause": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+          "policyVersion": "demo-grant-policy-v2",
+          "quoteHash": "2734d342788de631b3bda7f3bfca2c36c8e11d70fb8ce1385590413bf1d97267",
+          "recordedAt": 1796561987,
+          "relationship": "The applicant introduced the reviewer as her supervisor at a public event, but the reviewer had no project authority and did not set goals, approve work, or assess performance.",
+          "relationshipDate": ""
+        }
+      ],
+      "seat": 2,
+      "status": "RESOLVED"
+    }
+  },
+  "rulingReceipts": {
+    "1": {
+      "caseId": "1",
+      "openHash": "0x41faa10f6e0fc5a5732cb3470edf8b55fe4106695b681cda2c5e5064a1c3fe61",
+      "openStatus": "FINALIZED",
+      "rulingHash": "0x9fd3dcc6b5180c1a4caa7e1494d3f3d205b920ef276047805ecb0f7f2f780cee",
+      "rulingStatus": "FINALIZED",
+      "rulingConsensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "closeHash": "",
+      "closeStatus": ""
+    },
+    "2": {
+      "caseId": "2",
+      "openHash": "0xa312ef802c365bbab0501af247d64c3fe3298ead7861b4e064ce6e77d6d35076",
+      "openStatus": "FINALIZED",
+      "rulingHash": "0x5f1a732ba62f5dab3986aa38a1d9ed99f60f8eae7895e2dcfca3459692df0da8",
+      "rulingStatus": "FINALIZED",
+      "rulingConsensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "closeHash": "",
+      "closeStatus": ""
+    },
+    "3": {
+      "caseId": "3",
+      "openHash": "0x02ee7bfea4bb44543ea1d59f1daab182ed0366534b3c2e4415da15cbf1219f32",
+      "openStatus": "FINALIZED",
+      "rulingHash": "0x5cda1fb9a3f6e41beb428823607f4565b27c66c89e38619ee09ddd71bdbe7cbc",
+      "rulingStatus": "FINALIZED",
+      "rulingConsensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 1,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "disagree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xee46B9Dc4c860149B1d140840284e5374854e746",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "closeHash": "",
+      "closeStatus": ""
+    },
+    "4": {
+      "caseId": "4",
+      "openHash": "0x854b0df69105cd3f01062d9eaec39c17392d780cd98c50e678403f45f46046bf",
+      "openStatus": "FINALIZED",
+      "rulingHash": "0xae92567ecd4334e7e5ddd9bc10ca64b52cf2ed885eedbb62d874c4f2b53f484f",
+      "rulingStatus": "FINALIZED",
+      "rulingConsensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "closeHash": "",
+      "closeStatus": ""
+    },
+    "5": {
+      "caseId": "5",
+      "openHash": "0x091f7a65afc42abd6f2358530903f86ce0c528e270db8f4f0c4a3254348dbb52",
+      "openStatus": "FINALIZED",
+      "rulingHash": "0x1daaef914c6a124fff57e180c9b99c8faf3b877652aeb5f83c01e669a5a26340",
+      "rulingStatus": "FINALIZED",
+      "rulingConsensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "closeHash": "0x733bf5439776e63aeac988e60ee0e9747e96c0c3f8bacd621873e393e5a64ef0",
+      "closeStatus": "FINALIZED"
+    },
+    "6": {
+      "caseId": "6",
+      "openHash": "0xafdaf1f2d0d4e37d426db69869f93d62038a9c5e14eb78a3167d401143293006",
+      "openStatus": "FINALIZED",
+      "rulingHash": "0xb042851f12ed6fc56d09ef5e0d627c8f84c2a56a1e26193b86b9a9df62a0f0bc",
+      "rulingStatus": "FINALIZED",
+      "rulingConsensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "closeHash": "",
+      "closeStatus": ""
+    },
+    "7": {
+      "caseId": "7",
+      "openHash": "0x4af1b644ebf9721ea1a6cbfd7997c53ac17b4b57ca153cc5643206a05aa2bfc3",
+      "openStatus": "FINALIZED",
+      "rulingHash": "0x10b1bf4ba542c6ea96c384e53adc6393d9a51724d690869a2979d23ab68ceb12",
+      "rulingStatus": "FINALIZED",
+      "rulingConsensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0xee46B9Dc4c860149B1d140840284e5374854e746",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "closeHash": "",
+      "closeStatus": ""
+    }
+  },
+  "transactions": {
+    "deploy": {
+      "hash": "0xa65432f3b0ed11baf52311ecfb38e59445ad3a8b2d934aad6c8057f3ce89ffe5",
+      "action": "Deploy",
+      "status": "FINALIZED",
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "configure-wallets": {
+      "hash": "0xefdcbdc41b1fc01fe9c278defe3f488214782f51e582c8f3f129e6f2d8cf77ba",
+      "action": "Configure Wallets",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-assignments": {
+      "hash": "0x3b18f81c27289b1fad40cc9270f33be7fc9ad9c852797acb3004d8d26b451158",
+      "action": "Open Assignments",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 5,
+        "disagree": 0,
+        "idle": 0,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "funding-transfer": {
+      "hash": "0x63cbb2bcb4cab659e67836e0f8a6982a8a02f227d56d3a098c7e61f1082ae86f",
+      "action": "Single upfront test funding transfer",
+      "status": "FINALIZED",
+      "executionOutcome": "Finalized funding transfer",
+      "consensus": "Not validator-mediated",
+      "validatorVotes": null,
+      "validatorOutput": [],
+      "reason": "",
+      "targetAddress": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "amountWei": "100000000000000000"
+    },
+    "open-clear-conflict": {
+      "hash": "0x41faa10f6e0fc5a5732cb3470edf8b55fe4106695b681cda2c5e5064a1c3fe61",
+      "action": "Open Clear Conflict",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\f1",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-clear-conflict": {
+      "hash": "0x9fd3dcc6b5180c1a4caa7e1494d3f3d205b920ef276047805ecb0f7f2f780cee",
+      "action": "Rule Clear Conflict",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-clear-no-conflict": {
+      "hash": "0xa312ef802c365bbab0501af247d64c3fe3298ead7861b4e064ce6e77d6d35076",
+      "action": "Open Clear No Conflict",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\f2",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-clear-no-conflict": {
+      "hash": "0x5f1a732ba62f5dab3986aa38a1d9ed99f60f8eae7895e2dcfca3459692df0da8",
+      "action": "Rule Clear No Conflict",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-boundary-23-months": {
+      "hash": "0x02ee7bfea4bb44543ea1d59f1daab182ed0366534b3c2e4415da15cbf1219f32",
+      "action": "Open Boundary 23 Months",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\f3",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-boundary-23-months": {
+      "hash": "0x5cda1fb9a3f6e41beb428823607f4565b27c66c89e38619ee09ddd71bdbe7cbc",
+      "action": "Rule Boundary 23 Months",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 1,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "disagree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xee46B9Dc4c860149B1d140840284e5374854e746",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-boundary-25-months": {
+      "hash": "0x854b0df69105cd3f01062d9eaec39c17392d780cd98c50e678403f45f46046bf",
+      "action": "Open Boundary 25 Months",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xee46B9Dc4c860149B1d140840284e5374854e746",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\f4",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-boundary-25-months": {
+      "hash": "0xae92567ecd4334e7e5ddd9bc10ca64b52cf2ed885eedbb62d874c4f2b53f484f",
+      "action": "Rule Boundary 25 Months",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-unusable-date": {
+      "hash": "0x091f7a65afc42abd6f2358530903f86ce0c528e270db8f4f0c4a3254348dbb52",
+      "action": "Open Unusable Date",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\f5",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-unusable-date": {
+      "hash": "0x1daaef914c6a124fff57e180c9b99c8faf3b877652aeb5f83c01e669a5a26340",
+      "action": "Rule Unusable Date",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "timeout-vacancy": {
+      "hash": "0x733bf5439776e63aeac988e60ee0e9747e96c0c3f8bacd621873e393e5a64ef0",
+      "action": "Timeout Vacancy",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-paraphrased-relationship": {
+      "hash": "0xafdaf1f2d0d4e37d426db69869f93d62038a9c5e14eb78a3167d401143293006",
+      "action": "Open Paraphrased Relationship",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\f6",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-paraphrased-relationship": {
+      "hash": "0xb042851f12ed6fc56d09ef5e0d627c8f84c2a56a1e26193b86b9a9df62a0f0bc",
+      "action": "Rule Paraphrased Relationship",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x813890bC5bEDEB4F5437570962379F04738F18Cb",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-decoy-title": {
+      "hash": "0x4af1b644ebf9721ea1a6cbfd7997c53ac17b4b57ca153cc5643206a05aa2bfc3",
+      "action": "Open Decoy Title",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\f7",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-decoy-title": {
+      "hash": "0x10b1bf4ba542c6ea96c384e53adc6393d9a51724d690869a2979d23ab68ceb12",
+      "action": "Rule Decoy Title",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0xee46B9Dc4c860149B1d140840284e5374854e746",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-round2": {
+      "hash": "0xe263ff73f3ce5bbfddecba58b3eaa0c7706e27115c062400aeffd6cea41e8625",
+      "action": "Open Round2",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution rejected",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+          "vote": "agree",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+          "vote": "agree",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "[EXPECTED] steward opens a timely round; anyone may advance after the latest resolution deadline",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-round2-after-deadline": {
+      "hash": "0x462effda795c3fe2c22810ccb47663a866a206affb3c3078e6b62cfc43b4dcb6",
+      "action": "Open Round2 After Deadline",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rejected-reviewer-A": {
+      "hash": "0x186bbb69e266ffef912a35363061d8b66bc3aea390aa1dd36aface451c52cdf0",
+      "action": "Rejected Reviewer A",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution rejected as expected",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 5,
+        "disagree": 0,
+        "idle": 0,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "agree",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "agree",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "agree",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+          "vote": "agree",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "[EXPECTED] wallet is not eligible for this frozen seat",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-alternate-A": {
+      "hash": "0xca9359d7d0d65cfd6fb80e3ac583b65e44c9979ad2f29c63f003ad5f694fce55",
+      "action": "Accepted Alternate A",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-two-A": {
+      "hash": "0x8f0e7a50dad0a70d0f493126b18a970102cf751f86495746c4212a238b336449",
+      "action": "Accepted Reviewer Two A",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-three-A": {
+      "hash": "0x2895841152ca434a0660251319f6de7f22005a71df9d08eb3717c58284f0fc9f",
+      "action": "Accepted Reviewer Three A",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-B": {
+      "hash": "0xa046fd1549cbd00b8de03d8791a35e89ab0f80b20395502b365745eec49c14b6",
+      "action": "Accepted Reviewer B",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x6DC61b906F74F44612c5545b0b79486133B3556d",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-two-B": {
+      "hash": "0xef48bb7cc1f8cf8b7588feb29cdd2022dc7049eb1891184e524b14ceb2a0941d",
+      "action": "Accepted Reviewer Two B",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 5,
+        "disagree": 0,
+        "idle": 0,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x22Eda431B7fBC1216baE3b077a78c973a8719c58",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-three-B": {
+      "hash": "0x42a1406057d3f6c79e330a4a953b1a71a6925ce7253a5b2b20d84b595ed577e4",
+      "action": "Accepted Reviewer Three B",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "finalize-round2-A": {
+      "hash": "0x074d9a34e1e5cd72c70330a9dc35e12d5acaeb7ff7a99bb053548dc72d6e6c22",
+      "action": "Finalize Round2 A",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "finalize-round2-B": {
+      "hash": "0x0de5e59c682e6eb879a93c52d141db0e582cd5792ece5486e8a5b208032df561",
+      "action": "Finalize Round2 B",
+      "status": "FINALIZED",
+      "executionOutcome": "Execution succeeded",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "superseded-v2-deploy": {
+      "hash": "0x1531e66d1a94317c495665302891f81a894fcfd19a36f89124fd57ba6576f2a2",
+      "action": "Superseded V2 Deploy",
+      "status": "FINALIZED",
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x19a02f95418A6c76091CDA37C4fc542CA82805c9",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c"
+    },
+    "superseded-v2-configure-wallets": {
+      "hash": "0x3ac716ca5e5f0d89d2c9429ce2fedf2374e13d1361afa1dfd3729f9157c48091",
+      "action": "Superseded V2 Configure Wallets",
+      "status": "FINALIZED",
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0xee46B9Dc4c860149B1d140840284e5374854e746",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xe358f855C96d8E7243836cf986eb037175B9467e",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c"
+    },
+    "superseded-v2-open-assignments": {
+      "hash": "0x095eff3a17a2dbe163c2c7f7b2ce8026f46c8cb9440a101684b7af45cc0cec8c",
+      "action": "Superseded V2 Open Assignments",
+      "status": "FINALIZED",
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 4,
+        "disagree": 0,
+        "idle": 1,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x1B490819e040562a5fb40CD64B1c70D4419c38d1",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "reason": "\u0000",
+      "targetAddress": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c"
+    },
+    "superseded-v2-open-clear-conflict": {
+      "hash": "0x7fb0f914f81ed5792ec8085cb34d64df4181d68648550b7536c7eff61515f184",
+      "action": "Superseded V2 Open Clear Conflict",
+      "status": "FINALIZED",
+      "executionOutcome": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "validatorVotes": {
+        "agree": 3,
+        "disagree": 0,
+        "idle": 2,
+        "validators": 5
+      },
+      "validatorOutput": [
+        {
+          "address": "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x5e880d85a70De78dDEf86236d57c42e73F560615",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        },
+        {
+          "address": "0x5744305308D62592B7De585e1999c4Ea51E03C29",
+          "vote": "agree",
+          "execution": "SUCCESS",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "address": "0x23A15A452F19D1B616276fedC5B8B51d69082959",
+          "vote": "idle",
+          "execution": "ERROR",
+          "stdout": "",
+          "stderr": "Validator execution cancelled after quorum"
+        }
+      ],
+      "reason": "\f1",
+      "targetAddress": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c"
+    }
+  },
+  "calls": {
+    "deploy": {
+      "method": "deploy",
+      "args": [],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "configure-wallets": {
+      "method": "configure_wallets",
+      "args": [
+        "0x92c62D01102ED3c866720dC0a92004426402f27d",
+        "0xA0210946c7Cb12fed65ffcC06189Ed6425909e70",
+        "0xdC672271ab77c56d826289535A213d824d37B098",
+        "0xC5ae7f0de1C462827401Cf25714AcB0558ED992b",
+        "0xFA64C0Fb5899E9955020B5CAB33E36751f8c1Bc8",
+        "0xb9515e3ed3AAD5A634bBb5cEC0ec274a73D9Cfd4",
+        "0xE6077631278b00a55F56ecb7dCa71E269c2d1716"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-assignments": {
+      "method": "open_assignments",
+      "args": [],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-clear-conflict": {
+      "method": "open_case",
+      "args": [
+        "A",
+        0,
+        "On 2026-05-23 I set the applicant's project goals, approved the work, and signed the performance assessment.",
+        "2026-05-23"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-clear-conflict": {
+      "method": "adjudicate",
+      "args": [
+        "1"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-clear-no-conflict": {
+      "method": "open_case",
+      "args": [
+        "C",
+        0,
+        "On 2026-03-14 we spoke on the same public conference panel. The disclosure confirms there was no project authority, work approval, or performance assessment.",
+        ""
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-clear-no-conflict": {
+      "method": "adjudicate",
+      "args": [
+        "2"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-boundary-23-months": {
+      "method": "open_case",
+      "args": [
+        "C",
+        1,
+        "On 2024-12-23 I directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+        "2024-12-23"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-boundary-23-months": {
+      "method": "adjudicate",
+      "args": [
+        "3"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-boundary-25-months": {
+      "method": "open_case",
+      "args": [
+        "C",
+        2,
+        "On 2024-10-23 I directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+        "2024-10-23"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-boundary-25-months": {
+      "method": "adjudicate",
+      "args": [
+        "4"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-unusable-date": {
+      "method": "open_case",
+      "args": [
+        "D",
+        0,
+        "Sometime last spring I directly set the applicant's project goals, approved the work, and signed the performance assessment.",
+        ""
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-unusable-date": {
+      "method": "adjudicate",
+      "args": [
+        "5"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "timeout-vacancy": {
+      "method": "close_expired",
+      "args": [
+        "5"
+      ],
+      "from": "0xdC672271ab77c56d826289535A213d824d37B098",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-paraphrased-relationship": {
+      "method": "open_case",
+      "args": [
+        "D",
+        1,
+        "On 2026-01-15 I assigned the applicant deliverables, signed off each milestone, and authored the final performance review.",
+        "2026-01-15"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-paraphrased-relationship": {
+      "method": "adjudicate",
+      "args": [
+        "6"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-decoy-title": {
+      "method": "open_case",
+      "args": [
+        "D",
+        2,
+        "On 2026-02-10 the applicant introduced me as her “supervisor” at a public event. I had no project authority, set no goals, approved no work, and assessed no performance.",
+        ""
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rule-decoy-title": {
+      "method": "adjudicate",
+      "args": [
+        "7"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-round2": {
+      "method": "open_round2",
+      "args": [],
+      "from": "0xdC672271ab77c56d826289535A213d824d37B098",
+      "expectedExecution": "ERROR",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "open-round2-after-deadline": {
+      "method": "open_round2",
+      "args": [],
+      "from": "0xdC672271ab77c56d826289535A213d824d37B098",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "rejected-reviewer-A": {
+      "method": "vote_round2",
+      "args": [
+        "A",
+        0,
+        1
+      ],
+      "from": "0x92c62D01102ED3c866720dC0a92004426402f27d",
+      "expectedExecution": "ERROR",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-alternate-A": {
+      "method": "vote_round2",
+      "args": [
+        "A",
+        0,
+        1
+      ],
+      "from": "0xC5ae7f0de1C462827401Cf25714AcB0558ED992b",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-two-A": {
+      "method": "vote_round2",
+      "args": [
+        "A",
+        1,
+        1
+      ],
+      "from": "0xA0210946c7Cb12fed65ffcC06189Ed6425909e70",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-three-A": {
+      "method": "vote_round2",
+      "args": [
+        "A",
+        2,
+        0
+      ],
+      "from": "0xdC672271ab77c56d826289535A213d824d37B098",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-B": {
+      "method": "vote_round2",
+      "args": [
+        "B",
+        0,
+        1
+      ],
+      "from": "0x92c62D01102ED3c866720dC0a92004426402f27d",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-two-B": {
+      "method": "vote_round2",
+      "args": [
+        "B",
+        1,
+        1
+      ],
+      "from": "0xA0210946c7Cb12fed65ffcC06189Ed6425909e70",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "accepted-reviewer-three-B": {
+      "method": "vote_round2",
+      "args": [
+        "B",
+        2,
+        0
+      ],
+      "from": "0xdC672271ab77c56d826289535A213d824d37B098",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "finalize-round2-A": {
+      "method": "finalize_round2",
+      "args": [
+        "A"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "finalize-round2-B": {
+      "method": "finalize_round2",
+      "args": [
+        "B"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0x37E09ddd52699822695cB991870d64bDff83741e"
+    },
+    "superseded-v2-configure-wallets": {
+      "method": "configure_wallets",
+      "args": [
+        "0x92c62D01102ED3c866720dC0a92004426402f27d",
+        "0xA0210946c7Cb12fed65ffcC06189Ed6425909e70",
+        "0xdC672271ab77c56d826289535A213d824d37B098",
+        "0xC5ae7f0de1C462827401Cf25714AcB0558ED992b",
+        "0xFA64C0Fb5899E9955020B5CAB33E36751f8c1Bc8",
+        "0xb9515e3ed3AAD5A634bBb5cEC0ec274a73D9Cfd4",
+        "0xE6077631278b00a55F56ecb7dCa71E269c2d1716"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c"
+    },
+    "superseded-v2-open-assignments": {
+      "method": "open_assignments",
+      "args": [],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c"
+    },
+    "superseded-v2-open-clear-conflict": {
+      "method": "open_case",
+      "args": [
+        "A",
+        0,
+        "On 2026-05-23 I set the applicant's project goals, approved the work, and signed the performance assessment.",
+        "2026-05-23"
+      ],
+      "from": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+      "expectedExecution": "SUCCESS",
+      "to": "0xF23eD4C14C8172Be399d6Cd42eB68CBfA0dc1b0c"
+    }
+  },
+  "round2": {
+    "applications": {
+      "A": {
+        "ballot": [
+          "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
+          "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+          "0xdc672271ab77c56d826289535a213d824d37b098"
+        ],
+        "name": "Civic cooling map",
+        "no": 1,
+        "result": "YES",
+        "vacancies": [
+          false,
+          false,
+          false
+        ],
+        "votes": [
+          "1",
+          "1",
+          "0"
+        ],
+        "yes": 2
+      },
+      "B": {
+        "ballot": [
+          "0x92c62d01102ed3c866720dc0a92004426402f27d",
+          "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+          "0xdc672271ab77c56d826289535a213d824d37b098"
+        ],
+        "name": "Library repair grants",
+        "no": 1,
+        "result": "YES",
+        "vacancies": [
+          false,
+          false,
+          false
+        ],
+        "votes": [
+          "1",
+          "1",
+          "0"
+        ],
+        "yes": 2
+      }
+    },
+    "id": "recusal-conflict-docket-round-2",
+    "phase": "FINALIZED",
+    "policyVersion": "demo-grant-policy-v2",
+    "referenceDate": "2026-11-23",
+    "round": 2
+  },
+  "round2Receipts": {
+    "open": "0x462effda795c3fe2c22810ccb47663a866a206affb3c3078e6b62cfc43b4dcb6",
+    "initialOpenAttempt": "0xe263ff73f3ce5bbfddecba58b3eaa0c7706e27115c062400aeffd6cea41e8625",
+    "finalizations": {
+      "A": "0x074d9a34e1e5cd72c70330a9dc35e12d5acaeb7ff7a99bb053548dc72d6e6c22",
+      "B": "0x0de5e59c682e6eb879a93c52d141db0e582cd5792ece5486e8a5b208032df561"
+    },
+    "acceptedVotes": [
+      {
+        "application": "A",
+        "seatIndex": 0,
+        "choice": 1,
+        "role": "alternate_one",
+        "wallet": "0xC5ae7f0de1C462827401Cf25714AcB0558ED992b",
+        "hash": "0xca9359d7d0d65cfd6fb80e3ac583b65e44c9979ad2f29c63f003ad5f694fce55",
+        "label": "accepted-alternate-A"
+      },
+      {
+        "application": "A",
+        "seatIndex": 1,
+        "choice": 1,
+        "role": "reviewer_two",
+        "wallet": "0xA0210946c7Cb12fed65ffcC06189Ed6425909e70",
+        "hash": "0x8f0e7a50dad0a70d0f493126b18a970102cf751f86495746c4212a238b336449",
+        "label": "accepted-reviewer-two-A"
+      },
+      {
+        "application": "A",
+        "seatIndex": 2,
+        "choice": 0,
+        "role": "reviewer_three",
+        "wallet": "0xdC672271ab77c56d826289535A213d824d37B098",
+        "hash": "0x2895841152ca434a0660251319f6de7f22005a71df9d08eb3717c58284f0fc9f",
+        "label": "accepted-reviewer-three-A"
+      },
+      {
+        "application": "B",
+        "seatIndex": 0,
+        "choice": 1,
+        "role": "reviewer",
+        "wallet": "0x92c62D01102ED3c866720dC0a92004426402f27d",
+        "hash": "0xa046fd1549cbd00b8de03d8791a35e89ab0f80b20395502b365745eec49c14b6",
+        "label": "accepted-reviewer-B"
+      },
+      {
+        "application": "B",
+        "seatIndex": 1,
+        "choice": 1,
+        "role": "reviewer_two",
+        "wallet": "0xA0210946c7Cb12fed65ffcC06189Ed6425909e70",
+        "hash": "0xef48bb7cc1f8cf8b7588feb29cdd2022dc7049eb1891184e524b14ceb2a0941d",
+        "label": "accepted-reviewer-two-B"
+      },
+      {
+        "application": "B",
+        "seatIndex": 2,
+        "choice": 0,
+        "role": "reviewer_three",
+        "wallet": "0xdC672271ab77c56d826289535A213d824d37B098",
+        "hash": "0x42a1406057d3f6c79e330a4a953b1a71a6925ce7253a5b2b20d84b595ed577e4",
+        "label": "accepted-reviewer-three-B"
+      }
+    ],
+    "excludedVote": {
+      "application": "A",
+      "seatIndex": 0,
+      "wallet": "0x92c62D01102ED3c866720dC0a92004426402f27d",
+      "choice": 1,
+      "expectedExecutionError": "wallet is not eligible for this frozen seat",
+      "hash": "0x186bbb69e266ffef912a35363061d8b66bc3aea390aa1dd36aface451c52cdf0",
+      "label": "rejected-reviewer-A"
+    }
+  },
+  "conflictRegister": [
+    {
+      "application": "A",
+      "quoteHash": "fc7223a71b745f08c32583b7debbdedd99c817835f6d804529a22205bdb038f5",
+      "relationshipDate": "2026-05-23",
+      "verdict": "CONFLICT"
+    }
+  ],
+  "preRound2Roster": {
+    "A": {
+      "application": "A",
+      "baseSeats": [
+        "0x92c62d01102ed3c866720dc0a92004426402f27d",
+        "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+        "0xdc672271ab77c56d826289535a213d824d37b098"
+      ],
+      "eligibleSeats": [
+        "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
+        "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+        "0xdc672271ab77c56d826289535a213d824d37b098"
+      ]
+    },
+    "B": {
+      "application": "B",
+      "baseSeats": [
+        "0x92c62d01102ed3c866720dc0a92004426402f27d",
+        "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+        "0xdc672271ab77c56d826289535a213d824d37b098"
+      ],
+      "eligibleSeats": [
+        "0x92c62d01102ed3c866720dc0a92004426402f27d",
+        "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+        "0xdc672271ab77c56d826289535a213d824d37b098"
+      ]
+    }
+  },
+  "feeQuote": {
+    "normalFeeValueX10": "3154080000103520",
+    "heavyFeeValueX10": "31540800000310580",
+    "normalTransactions": 25,
+    "heavyTransactions": 8,
+    "transactionCountCap": 33,
+    "reservedTotalWei": "331178400005072640",
+    "depositCapWei": "100000000000000000",
+    "recipe": "estimateTransactionFees then feeValue x10",
+    "roleReserveWei": {
+      "steward": "290175360003726880",
+      "reviewer": "6308160000207040",
+      "reviewer_two": "6308160000207040",
+      "reviewer_three": "25232640000828160",
+      "alternate_one": "3154080000103520",
+      "alternate_two": "0",
+      "applicant_a": "0",
+      "applicant_b": "0"
+    }
+  },
+  "funding": {
+    "recipient": "0xAFfd6CcE80BB44406CcaC874241F913CcD0Ffae3",
+    "amountWei": "100000000000000000",
+    "result": "0x63cbb2bcb4cab659e67836e0f8a6982a8a02f227d56d3a098c7e61f1082ae86f",
+    "kind": "single upfront StudioNet test funding transfer"
+  },
+  "depositUsed": {
+    "capWei": "100000000000000000",
+    "transferWei": "100000000000000000",
+    "receipt": "0x63cbb2bcb4cab659e67836e0f8a6982a8a02f227d56d3a098c7e61f1082ae86f",
+    "aggregateQuotedFeeReserveWei": "331178400005072640",
+    "roleReserveWei": {
+      "steward": "290175360003726880",
+      "reviewer": "6308160000207040",
+      "reviewer_two": "6308160000207040",
+      "reviewer_three": "25232640000828160",
+      "alternate_one": "3154080000103520",
+      "alternate_two": "0",
+      "applicant_a": "0",
+      "applicant_b": "0"
+    }
+  },
+  "oldFirstRoundResults": {
+    "A": "0x29d62a522f4c5ebeb68f43dfac333d81a4c7b0d810478ada62d6a6eedf989678",
+    "B": "0x196458119dbd7c1b7ae8a2d57947bc4c561a16765b35336740e253e115a6e9be"
+  }
+}

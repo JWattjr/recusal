@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Wallet-free independent audit of Recusal's historical first ballot and register-derived second ballot, recomputed from finalized receipts." />
+    <title>Independent audit — Conflict Docket</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./docket.css" />
+    <script src="./vendor/genlayer.js"></script>
+    <script type="module" src="./docket-audit-page.js"></script>
+  </head>
+  <body class="docket-page">
+    <a class="skip-link" href="#main">Skip to audit</a>
+    <header class="site-header"><a class="wordmark" href="./docket.html"><span class="seal" aria-hidden="true">R</span><span>Conflict Docket</span></a><nav aria-label="Main navigation"><a href="./docket.html">Docket</a><a class="active-nav" href="./docket-audit.html" aria-current="page">Independent audit</a></nav><a class="button button-outline" id="contractExplorer" href="#" target="_blank" rel="noopener">StudioNet contract ↗</a></header>
+    <main id="main">
+      <section class="docket-hero"><div><p class="dateline"><span>INDEPENDENT RECEIPT AUDIT</span><span class="dateline-rule"></span><span>StudioNet · chain 61999</span></p><h1>Two rounds.<br /><em>One audit trail.</em></h1><p>The wallet-free verifier fetches both deployed contracts, checks every published receipt is FINALIZED, validates the rejected A vote separately, and recomputes both rounds from the recorded votes.</p><div class="docket-tools"><button id="recheckButton" class="button button-dark" type="button">Recheck live evidence</button><button id="downloadButton" class="button button-outline" type="button" disabled>Download verified report</button><button id="tamperButton" class="button button-outline" type="button" disabled>Check altered report</button></div></div><div class="docket-stamp"><span>PUBLIC READ</span><strong>ROUND 01 → 02</strong><span>NO WALLET</span></div></section>
+      <section class="docket-section"><div class="docket-section-head"><div><p class="section-kicker">Audit status</p><h2 id="auditTitle">Checking live receipts…</h2></div><span id="auditStatus" class="docket-status">Reading StudioNet</span></div><p id="auditSummary" class="docket-section-intro">Required receipts are re-fetched and checked against latest-final state. Network failure never counts as a pass.</p><div id="auditChecks" class="audit-v2-results"></div><p id="tamperStatus" class="tamper-status" aria-live="polite"></p></section>
+      <section class="docket-section"><div class="docket-section-head"><div><p class="section-kicker">Recorded receipts</p><h2>Transaction references</h2></div><p class="docket-section-intro">These are immutable transaction links. The summary beside them is reported separately from current contract reads.</p></div><ul id="auditReceipts" class="receipt-list"></ul></section>
+      <footer class="docket-footer"><span>Audit logic is open in <code>frontend/conflict-docket-audit.js</code>.</span><span><a href="./docket.html">Return to docket</a> · <a href="../docs/PROOF_MANIFEST.md">Proof manifest</a></span></footer>
+    </main>
+  </body>
+</html>

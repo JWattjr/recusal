@@ -4,8 +4,7 @@ import test from 'node:test';
 import { buildEvidencePackage, decodeGenLayerCall, runBallotAudit } from '../../frontend/ballot-audit.js';
 
 const manifest = JSON.parse(await readFile(new URL('../../frontend/ballot-evidence.v1.json', import.meta.url), 'utf8'));
-const config = JSON.parse(await readFile(new URL('../../frontend/config.json', import.meta.url), 'utf8'));
-const round = config.recordedRound.round;
+const round = JSON.parse(await readFile(new URL('../fixtures/ballot-round.v1.json', import.meta.url), 'utf8'));
 
 function uleb(value) {
   let remaining = BigInt(value);

@@ -9,6 +9,7 @@
     "test:contracts": "python scripts/run_direct_tests.py",
     "test:frontend": "node --test tests/frontend/*.test.mjs",
     "verify:ballot": "node scripts/verify-ballot.mjs",
+    "verify:docket": "node scripts/verify-docket.mjs",
     "lint:contract": "python scripts/run_genvm_lint.py",
     "test:integration": "python scripts/run_studionet_integration.py",
     "bundle": "esbuild frontend/gl-entry.js --bundle --format=iife --platform=browser --minify --outfile=frontend/vendor/genlayer.js --define:process.env.NODE_ENV=\\\"production\\\""

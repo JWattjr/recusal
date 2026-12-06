@@ -13,6 +13,8 @@ keys/
 .test-keys.json
 .test-deployment.json
 .test-receipts.json
+deploy/docket-v2-run.json
+deploy/receipts/docket-v2/
 receipts/
 *.receipt.json
 *.receipts.json
@@ -22,3 +24,4 @@ receipts/
 .vercel/
 .env.local
 dist/
+demo-video/

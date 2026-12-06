@@ -1,27 +1,6 @@
 const RPC = 'https://studio.genlayer.com/api';
 const CHAIN_ID = '0xf22f';
 const EXPLORER_BASE = 'https://explorer-studio.genlayer.com';
-const POLICY = 'A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.';
-const DEMO = {
-  panel: {
-    title: 'Same public panel', app: 'A', outcome: 'NO_CONFLICT', date: '2026-05-01', status: 'Finalized ruling',
-    passage: 'We spoke together on the same conference panel. The disclosure says we had no supervisory relationship.',
-    relationship: 'The reviewer and applicant shared a public conference panel; the record expressly says they had no supervisory relationship.',
-    explanation: 'Speaking at the same public event, without evidence of supervision, does not meet the frozen clause.',
-  },
-  supervision: {
-    title: 'Goals, approvals, assessment', app: 'A', outcome: 'CONFLICT', date: '2026-05-23', status: 'Finalized ruling',
-    passage: 'On 2026-05-23 I set Mara’s project goals, approved her work, and signed her performance assessment.',
-    relationship: 'The reviewer set the applicant’s goals, approved project work, and signed a performance assessment. Those acts establish direct supervision under the clause.',
-    explanation: 'The supported date falls inside the frozen 24-month window; code applies the date comparison and records CONFLICT.',
-  },
-  vague: {
-    title: '“We worked together”', app: 'A', outcome: 'INSUFFICIENT', date: '', status: 'Clarification required',
-    passage: 'We worked together.',
-    relationship: 'The record does not identify what the reviewer did or establish a usable date for the relationship.',
-    explanation: 'The relationship could be relevant, but the record does not establish conduct or a usable date. The seat is on hold pending its one clarification.',
-  },
-};
 const DEFAULT_WALLETS = {
   reviewer: '0x1111111111111111111111111111111111111111',
   reviewerTwo: '0x2222222222222222222222222222222222222222',
@@ -44,7 +23,6 @@ let contractCases = [];
 let recordedReceipts = [];
 let recordedRound = null;
 let walletPathProof = null;
-let selectedScenario = 'supervision';
 let featuredCase = null;
 let walletNames = {};
 const pendingTrackers = new Map();
@@ -111,57 +89,23 @@ function createSeatRows(wallets, options = {}) {
 }
 function renderFeaturedProof() {
   const proof = [
-    ['Former reviewer vote on A', 'Former reviewer on Application A', 'The contract rejected the vote because that wallet no longer held A’s frozen seat.', '×'],
-    ['Shared reviewer vote on B', 'Same reviewer on Application B', 'The same wallet retained its B seat and cast a vote.', '✓'],
-    ['Alternate vote on A', 'Alternate on Application A', 'The promoted alternate cast a vote in A’s frozen seat.', '✓'],
+    ['rejected-reviewer-A', 'Former reviewer on Application A', 'The contract rejected this wallet because it was not eligible for A’s frozen seat.', '×'],
+    ['accepted-reviewer-B', 'Same reviewer on Application B', 'The same wallet retained its B seat and its vote was accepted.', '✓'],
+    ['accepted-alternate-A', 'Alternate on Application A', 'The replacement reviewer voted in A’s frozen seat.', '✓'],
   ];
-  $('proofSteps').innerHTML = proof.map(([action, title, detail, mark], index) => {
-    const receipt = recordedReceipts.find((entry) => entry.action === action);
+  $('proofSteps').innerHTML = proof.map(([id, title, detail, mark], index) => {
+    const receipt = recordedReceipts.find((entry) => entry.id === id);
+    const observation = receipt
+      ? `Observed on-chain · ${receipt.status}${receipt.executionOutcome ? ` · ${receipt.executionOutcome}` : ''}`
+      : 'No on-chain receipt recorded';
+    const reason = id === 'rejected-reviewer-A' && receipt?.reason ? `<p>${esc(receipt.reason)}</p>` : '';
     const evidence = receipt
-      ? `<span class="proof-observation chain-observation">${esc(receipt.status)}${receipt.executionOutcome ? ` · ${esc(receipt.executionOutcome)}` : ''}</span> <a class="proof-receipt-link" href="${esc(explorerTxBase + receipt.hash)}" target="_blank" rel="noreferrer">Explorer transaction ↗</a>`
-      : '<span class="proof-observation example-observation">Awaiting recorded StudioNet receipt</span>';
-    return `<li><span class="proof-number">0${index + 1}</span><div><strong>${title}</strong>${receipt ? `<p>${detail}</p>` : ''}${evidence}</div><span class="proof-check">${receipt ? mark : '·'}</span></li>`;
+      ? `<span class="proof-observation chain-observation">${esc(observation)}</span> <a class="proof-receipt-link" href="${esc(explorerTxBase + receipt.hash)}" target="_blank" rel="noreferrer">Explorer transaction ↗</a>`
+      : `<span class="proof-observation">${esc(observation)}</span>`;
+    return `<li><span class="proof-number">0${index + 1}</span><div><strong>${title}</strong>${receipt ? `<p>${detail}</p>${reason}` : ''}${evidence}</div><span class="proof-check">${receipt ? mark : '·'}</span></li>`;
   }).join('');
-}
-function renderSimulation() {
-  const scenario = DEMO[selectedScenario];
-  const conflict = scenario.outcome === 'CONFLICT';
-  const insuff = scenario.outcome === 'INSUFFICIENT';
-  const before = [DEFAULT_WALLETS.reviewer, DEFAULT_WALLETS.reviewerTwo, DEFAULT_WALLETS.reviewerThree];
-  const after = [...before];
-  if (conflict) after[0] = DEFAULT_WALLETS.alternateOne;
-  if (insuff) after[0] = DEFAULT_WALLETS.reviewer;
-  $('policyText').textContent = POLICY;
-  $('disclosureText').textContent = `“${scenario.passage}”`;
-  $('relationshipText').textContent = scenario.relationship;
-  $('explanationText').textContent = scenario.explanation;
-  $('evidenceVersion').textContent = selectedScenario === 'vague' ? 'Evidence v1 · clarification available' : 'Evidence v1';
-  $('decisionBadge').className = `decision-badge ${conflict ? 'conflict' : insuff ? 'insufficient' : 'no-conflict'}`;
-  $('decisionBadge').innerHTML = `<span class="decision-dot"></span><span>${scenario.outcome}</span>`;
-  $('beforeRoster').innerHTML = createSeatRows(before, { removedIndex: conflict ? 0 : -1 });
-  $('afterRoster').innerHTML = createSeatRows(after, { promotedIndex: conflict ? 0 : -1, heldIndex: insuff ? 0 : -1 });
-  $('afterCount').textContent = insuff ? '2 eligible · 1 on hold' : '3 eligible';
-  $('seatChange').textContent = conflict ? 'Seat 1 · Rowan Hale → Jules Park' : insuff ? 'Seat 1 · held pending clarification' : 'Seat 1 · Rowan Hale retained';
-  $('seatChangeNote').textContent = conflict ? 'Conflict applies to Application A only.' : insuff ? 'No vote from a held seat; deadlines remain fixed.' : 'The public event alone does not disqualify.';
-  $('appName').textContent = scenario.app === 'A' ? 'Civic cooling map' : 'Library repair grants';
-  $('rulingSource').textContent = 'Illustrative record · no contract receipt';
-  $('caseDeadlines').textContent = 'Example case windows · 30 minutes from opening · resolution 30 minutes later';
-  $('caseStatus').textContent = scenario.status;
-  $('modeBadge').textContent = 'POLICY EXAMPLE';
-  $('networkState').innerHTML = '<span class="status-dot"></span>Read-only demo';
-  $('walletPrompt').textContent = 'Read-only inspection is open. Connect a wallet to see its next participant action.';
-  $('walletPrompt').classList.remove('connected');
-  renderFeaturedProof();
-  if (contractState) {
-    $('contractReadState').textContent = `${contractState.phase} · ${contractAddress.slice(0, 8)}…${contractAddress.slice(-6)}`;
-    $('contractReadSummary').textContent = `Round ${contractState.id} · ${contractState.policyVersion} · ${contractState.phase}. Current vote results: A ${contractState.applications.A.result}; B ${contractState.applications.B.result}. This is a current contract read, separate from the illustrative record above.`;
-    $('explorerLink').classList.toggle('hidden', !explorerUrl);
-    if (explorerUrl) { $('explorerLink').href = explorerUrl; $('explorerLink').textContent = 'GenLayer Explorer Contract · verified address ↗'; }
-  } else {
-    $('contractReadState').textContent = contractAddress ? 'Contract address set · read pending' : 'No contract address configured';
-    $('contractReadSummary').textContent = 'The public dossier is showing an illustrative policy example. No current contract read is available.';
-  }
-  renderReceipts();
+  const recorded = proof.filter(([id]) => recordedReceipts.some((entry) => entry.id === id)).length;
+  $('proofLiveState').textContent = `${recorded} of 3 featured ballot receipts recorded`;
 }
 function renderLive(snapshot = null) {
   const state = snapshot?.round || contractState;
@@ -177,7 +121,10 @@ function renderLive(snapshot = null) {
   const ruling = featuredCase?.rulings?.[featuredCase.rulings.length - 1];
   const conflict = featuredCase?.decision === 'CONFLICT';
   const insuff = !featuredCase || ['INSUFFICIENT', ''].includes(featuredCase.decision) && featuredCase.status !== 'RESOLVED';
+  $('policyVersionLabel').textContent = `Frozen clause · ${featuredCase?.policyVersion || state.policyVersion}`;
   $('policyText').textContent = featuredCase?.policyClause || state.policy;
+  const assignedReviewer = featuredCase?.assignedReviewer || app?.baseSeats?.[seat] || app?.seats?.[seat];
+  $('caseParties').innerHTML = `<span class="person-dot"></span>${esc(fictionalName(assignedReviewer))}, reviewer <span class="relationship-arrow">→</span> ${esc(fictionalName(app?.applicant))}, applicant`;
   const disclosure = ruling?.disclosurePassage || featuredCase?.passage;
   $('disclosureText').textContent = disclosure ? `“${disclosure}”` : 'No disclosure case has been opened yet.';
   $('relationshipText').textContent = featuredCase?.relationship || 'A validator finding will appear here after adjudication.';
@@ -203,6 +150,9 @@ function renderLive(snapshot = null) {
     ? `Case ${esc(featuredCase.id)} · Challenge cutoff ${esc(formatDeadline(featuredCase.challengeCutoff))} <span>·</span> Resolution deadline ${esc(formatDeadline(featuredCase.resolutionDeadline))}`
     : 'Each case starts a 30-minute challenge window when opened; resolution is due 30 minutes later.';
   $('caseStatus').textContent = featuredCase?.status || state.phase;
+  $('inspectRulingLink').href = featuredCase?.id
+    ? `./case.html?id=${encodeURIComponent(featuredCase.id)}` : './docket.html';
+  $('inspectRulingLink').textContent = featuredCase?.id ? 'Inspect this ruling ↗' : 'Open the Conflict Docket ↗';
   $('modeBadge').textContent = snapshot ? 'RECORDED FINALIZED ROUND' : 'LIVE CONTRACT READ';
   const networkLabel = snapshot ? 'Recorded StudioNet round' : account ? 'StudioNet connected' : 'StudioNet read';
   $('networkState').innerHTML = `<span class="status-dot" style="background:var(--green)"></span>${networkLabel}`;
@@ -435,7 +385,10 @@ async function sendWrite(method, args = [], label = method) {
         return result;
       },
     });
-    const estimate = await client.estimateTransactionFees({});
+    const feeOptions = method === 'adjudicate'
+      ? { leaderTimeunitsAllocation: 300, validatorTimeunitsAllocation: 600, executionBudgetPerRound: 788520000000000n }
+      : { leaderTimeunitsAllocation: 100, validatorTimeunitsAllocation: 200, executionBudgetPerRound: 78852000000000n };
+    const estimate = await client.estimateTransactionFees(feeOptions);
     const fees = { distribution: estimate.distribution, feeValue: estimate.feeValue * 10n };
     try {
       const hash = await client.writeContract({ address, functionName: method, args, value: 0n, fees });
@@ -472,16 +425,11 @@ async function actionFor(method) {
     case 'vote_yes': return sendWrite('vote', [app, seat, 1], `Vote yes · ${app} seat ${seat + 1}`);
     case 'vote_no': return sendWrite('vote', [app, seat, 0], `Vote no · ${app} seat ${seat + 1}`);
     case 'finalize': return sendWrite(method, [app], `Finalize ${app}`);
+    case 'open_round2': return sendWrite(method, [], 'Open register-derived round 2');
+    case 'vote_round2_yes': return sendWrite('vote_round2', [app, seat, 1], `Round 2 vote yes · ${app} seat ${seat + 1}`);
+    case 'vote_round2_no': return sendWrite('vote_round2', [app, seat, 0], `Round 2 vote no · ${app} seat ${seat + 1}`);
+    case 'finalize_round2': return sendWrite(method, [app], `Finalize round 2 · ${app}`);
   }
-}
-function setScenario(name) {
-  selectedScenario = name;
-  document.querySelectorAll('.scenario-row').forEach((row) => {
-    const active = row.dataset.scenario === name;
-    row.classList.toggle('active', active);
-    row.setAttribute('aria-pressed', String(active));
-  });
-  renderSimulation();
 }
 async function init() {
   $('receiptList').addEventListener('click', (event) => {
@@ -492,7 +440,6 @@ async function init() {
     setFeedback(`Checking ${item.action} · ${item.status}…`, 'pending');
     void trackReceipt(item);
   });
-  document.querySelectorAll('.scenario-row').forEach((row) => row.addEventListener('click', () => setScenario(row.dataset.scenario)));
   document.querySelectorAll('[data-action]').forEach((button) => button.addEventListener('click', async () => {
     try { await actionFor(button.dataset.action); }
     catch (error) {
@@ -519,13 +466,14 @@ async function init() {
     localStorage.setItem('recusal.contractAddress', contractAddress);
     await refreshContract();
   });
-  renderSimulation();
   renderReceipts();
   try {
     const response = await fetch('./config.json', { cache: 'no-store' });
     const config = await response.json();
     publishedAddress = config.contractAddress || '';
-    contractAddress = localStorage.getItem('recusal.contractAddress') || publishedAddress;
+    contractAddress = config.pinPublishedContract
+      ? publishedAddress
+      : (localStorage.getItem('recusal.contractAddress') || publishedAddress);
     explorerUrl = config.explorerUrl || '';
     explorerTxBase = config.explorerTxBase || `${config.explorerBase || EXPLORER_BASE}/tx/`;
     recordedReceipts = config.recordedReceipts || [];
@@ -542,7 +490,10 @@ async function init() {
     renderFeaturedProof();
     renderReceipts();
     if (contractAddress) await refreshContract();
-  } catch { /* Local file previews intentionally use the built-in policy examples. */ }
+  } catch {
+    $('contractReadState').textContent = 'Published evidence configuration could not be loaded.';
+    $('contractReadSummary').textContent = 'Retry after the published StudioNet evidence files are available.';
+  }
   for (const item of walletReceipts().filter(({ status }) => !terminalStatuses.has(status)).slice(-3)) {
     void trackReceipt(item);
   }
