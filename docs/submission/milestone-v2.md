@@ -1,6 +1,6 @@
 # Conflict Docket milestone v2
 
-**Submission status:** Incomplete or failed live proof; do not report this as fully verified.
+**Submission status:** Verified on StudioNet and ready for manual Portal review.
 
 ## Product
 
@@ -39,11 +39,11 @@ Recusal is a GenLayer application for an auditable fictional grant review. Valid
 
 - Contract and UI tests: 23 direct contract tests and 14 frontend tests passed.
 - GenVM lint: both contracts passed on the pinned runner.
-- Live audit: pending.
+- Live audit: PASS.
 - npm run verify:docket: PASS (13/13 checks passed).
-- Altered report: pending.
-- Direct click tests: pending.
-- Demo: pending
+- Altered report: Altered report rejected: its A tally no longer matches the current contract read and vote receipts..
+- Direct click tests: 11 checks at 1440x960.
+- Demo: 56 seconds, saved locally and not uploaded.
 
 ## Portal fields
 

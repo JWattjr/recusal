@@ -212,4 +212,4 @@ def test_integer_like_string_is_coerced_then_rejected_semantically(direct_vm, di
         }) + '\n```',
     )
     with direct_vm.expect_revert('invalid relationship finding'):
-        contract.adjudicate(case_id)\n
+        contract.adjudicate(case_id)

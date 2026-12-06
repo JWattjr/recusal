@@ -69,6 +69,9 @@ async def capture(base_url, folder, manifest):
         await page.goto(f'{base_url}/docket.html', wait_until='domcontentloaded')
         await page.locator('#liveStatus').wait_for(state='visible', timeout=120000)
         await page.wait_for_function(
+            "(() => { const value = document.querySelector('#liveStatus')?.textContent.trim() || ''; return value.includes('FINALIZED') || value.toLowerCase().includes('unavailable'); })()",
+            timeout=120000)
+        await page.wait_for_function(
             "document.querySelectorAll('#caseList .docket-case-link').length > 0", timeout=120000)
         if await page.evaluate('window.innerWidth') != 1440 or await page.evaluate('window.innerHeight') != 960:
             raise RuntimeError('Docket viewport did not open at 1440x960.')

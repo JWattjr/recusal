@@ -2646,6 +2646,98 @@
     "referenceDate": "2026-11-23",
     "round": 2
   },
+  "historicalRound": {
+    "applications": {
+      "A": {
+        "alternates": [
+          "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
+          "0xfa64c0fb5899e9955020b5cab33e36751f8c1bc8"
+        ],
+        "applicant": "0xb9515e3ed3aad5a634bbb5cec0ec274a73d9cfd4",
+        "ballot": [
+          "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
+          "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+          "0xdc672271ab77c56d826289535a213d824d37b098"
+        ],
+        "holds": [
+          false,
+          false,
+          false
+        ],
+        "name": "Civic cooling map",
+        "result": "YES",
+        "seats": [
+          "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
+          "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+          "0xdc672271ab77c56d826289535a213d824d37b098"
+        ],
+        "vacancies": [
+          false,
+          false,
+          false
+        ],
+        "versions": [
+          2,
+          1,
+          1
+        ],
+        "votes": [
+          "1",
+          "1",
+          "0"
+        ]
+      },
+      "B": {
+        "alternates": [
+          "0xc5ae7f0de1c462827401cf25714acb0558ed992b",
+          "0xfa64c0fb5899e9955020b5cab33e36751f8c1bc8"
+        ],
+        "applicant": "0xe6077631278b00a55f56ecb7dca71e269c2d1716",
+        "ballot": [
+          "0x92c62d01102ed3c866720dc0a92004426402f27d",
+          "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+          ""
+        ],
+        "holds": [
+          false,
+          false,
+          false
+        ],
+        "name": "Library repair grants",
+        "result": "YES",
+        "seats": [
+          "0x92c62d01102ed3c866720dc0a92004426402f27d",
+          "0xa0210946c7cb12fed65ffcc06189ed6425909e70",
+          ""
+        ],
+        "vacancies": [
+          false,
+          false,
+          true
+        ],
+        "versions": [
+          1,
+          1,
+          2
+        ],
+        "votes": [
+          "1",
+          "1",
+          ""
+        ]
+      }
+    },
+    "demoWallets": false,
+    "featuredCase": "1",
+    "id": "recusal-microgrants-2026",
+    "outcomeRule": "All occupied seats must vote before finalization. A majority wins. Ties, including an entirely vacant ballot, are TIE.",
+    "phase": "FINALIZED",
+    "policy": "A reviewer may not assess an applicant whose project work they directly supervised during the previous 24 months. Speaking at the same public event, without evidence of supervision, does not disqualify a reviewer.",
+    "policyVersion": "demo-grant-policy-v2",
+    "referenceDate": "2026-11-23",
+    "steward": "0xaffd6cce80bb44406ccac874241f913ccd0ffae3",
+    "title": "Fictional microgrant review"
+  },
   "round2Receipts": {
     "open": "0x462effda795c3fe2c22810ccb47663a866a206affb3c3078e6b62cfc43b4dcb6",
     "initialOpenAttempt": "0xe263ff73f3ce5bbfddecba58b3eaa0c7706e27115c062400aeffd6cea41e8625",

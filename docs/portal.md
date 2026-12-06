@@ -1,6 +1,6 @@
 # Conflict Docket portal submission
 
-**Status:** Live proof is incomplete; do not describe this as fully proven. This file does not submit or edit a Portal record.
+**Status:** Evidence verified; ready for manual review. This file does not submit or edit a Portal record.
 
 ## One-line summary
 

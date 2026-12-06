@@ -192,4 +192,4 @@ export function validateDocketReport(report, manifest, chainId, firstRoundResult
       : 'No finalized timeout vacancy receipt matches the recorded expired seat.');
 
   return { status: errors.length ? 'FAIL' : 'PASS', checks, errors, tallies };
-}\n
+}

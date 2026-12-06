@@ -475,4 +475,4 @@ if (gateReceipt?.status !== 'FINALIZED' || gateReceipt.consensus !== 'MAJORITY_A
   run.completed = true;
   await save();
   console.log('DONE', run.contract, run.contractExplorer);
-}\n
+}

@@ -4,6 +4,7 @@
   "contractAddress": "0x37E09ddd52699822695cB991870d64bDff83741e",
   "status": "PASS",
   "receiptCount": 34,
+  "receiptEvidenceCount": 43,
   "checks": [
     {
       "label": "Every published receipt is FINALIZED",
@@ -72,5 +73,5 @@
     }
   ],
   "errors": [],
-  "checkedAt": "2026-12-06T14:01:45.817Z"
+  "checkedAt": "2026-12-06T14:32:53.330Z"
 }

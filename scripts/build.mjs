@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const frontend = path.join(root, 'frontend');
 const output = path.join(root, 'dist');
 const proofManifest = path.join(root, 'docs', 'PROOF_MANIFEST.md');
-for (const file of ['index.html', 'audit.html', 'docket.html', 'docket-audit.html', 'case.html', 'styles.css', 'audit.css', 'docket.css', 'wallet.css', 'app.js', 'ballot-audit.js', 'ballot-audit-page.js', 'docket-page.js', 'docket-audit-page.js', 'case-page.js', 'conflict-docket-audit.js', 'ballot-evidence.v1.json', 'docket-evidence.v2.json', 'config.json']) {
+for (const file of ['index.html', 'audit.html', 'docket.html', 'docket-audit.html', 'case.html', 'styles.css', 'audit.css', 'docket.css', 'wallet.css', 'app.js', 'ballot-audit.js', 'ballot-audit-page.js', 'docket-page.js', 'docket-audit-page.js', 'case-page.js', 'conflict-docket-audit.js', 'ballot-evidence.v1.json', 'docket-evidence.v2.json', 'docket-receipts.v2.json', 'config.json']) {
   const info = await stat(path.join(frontend, file));
   if (!info.isFile()) throw new Error(`Missing frontend file: ${file}`);
 }

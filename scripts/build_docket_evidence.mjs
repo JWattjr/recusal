@@ -179,6 +179,8 @@ const round2Receipts = {
 };
 const runRound2 = run.finalRound2 || await read('get_round2');
 const reviewerRegister = await read('get_conflict_register', [wallets.reviewer]);
+const historicalRound = decode(await client.readContract({ address: oldManifest.contractAddress,
+  functionName: 'get_round', transactionHashVariant: 'latest-final' }));
 const evidence = {
   schema: 'org.genlayer.recusal.conflict-docket-evidence', version: 2,
   network: oldManifest.network,
@@ -196,6 +198,7 @@ const evidence = {
   cases, caseFiles: caseData, rulingReceipts,
   transactions, calls,
   round2: runRound2,
+  historicalRound,
   round2Receipts,
   conflictRegister: reviewerRegister,
   preRound2Roster: run.eligibleBeforeRound2,

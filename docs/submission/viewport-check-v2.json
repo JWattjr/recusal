@@ -1,0 +1,99 @@
+{
+  "network": {
+    "name": "StudioNet",
+    "chainId": 61999,
+    "rpcUrl": "https://studio.genlayer.com/api",
+    "explorerBase": "https://explorer-studio.genlayer.com"
+  },
+  "viewport": "1440x960",
+  "checks": [
+    {
+      "page": "docket.html",
+      "directLoad": true,
+      "viewport": "1440x960",
+      "status": "STUDIONET · FINALIZED"
+    },
+    {
+      "page": "case.html?id=1",
+      "case": "clear-conflict",
+      "directLoad": true,
+      "walletFree": true,
+      "verdict": "CONFLICT",
+      "title": "Clear conflict · direct work authority case file."
+    },
+    {
+      "page": "case.html?id=2",
+      "case": "clear-no-conflict",
+      "directLoad": true,
+      "walletFree": true,
+      "verdict": "NO_CONFLICT",
+      "title": "Clear no-conflict · same public panel case file."
+    },
+    {
+      "page": "case.html?id=3",
+      "case": "boundary-23-months",
+      "directLoad": true,
+      "walletFree": true,
+      "verdict": "CONFLICT",
+      "title": "Boundary · 23 months case file."
+    },
+    {
+      "page": "case.html?id=4",
+      "case": "boundary-25-months",
+      "directLoad": true,
+      "walletFree": true,
+      "verdict": "NO_CONFLICT",
+      "title": "Boundary · 25 months case file."
+    },
+    {
+      "page": "case.html?id=5",
+      "case": "unusable-date",
+      "directLoad": true,
+      "walletFree": true,
+      "verdict": "INSUFFICIENT",
+      "title": "Unusable relationship date case file."
+    },
+    {
+      "page": "case.html?id=6",
+      "case": "paraphrased-relationship",
+      "directLoad": true,
+      "walletFree": true,
+      "verdict": "CONFLICT",
+      "title": "Paraphrased relationship · milestones and review case file."
+    },
+    {
+      "page": "case.html?id=7",
+      "case": "decoy-title",
+      "directLoad": true,
+      "walletFree": true,
+      "verdict": "NO_CONFLICT",
+      "title": "Decoy · supervisor label without authority case file."
+    },
+    {
+      "page": "Inspect this ruling",
+      "directCaseLink": "./case.html?id=1",
+      "walletFree": true
+    },
+    {
+      "page": "docket-audit.html",
+      "directLoad": true,
+      "viewport": "1440x960",
+      "status": "PASS"
+    },
+    {
+      "action": "altered-report control",
+      "result": "Altered report rejected: its A tally no longer matches the current contract read and vote receipts."
+    }
+  ],
+  "audit": "PASS",
+  "tamper": "Altered report rejected: its A tally no longer matches the current contract read and vote receipts.",
+  "demo": {
+    "path": "docs/submission/conflict-docket-demo.mp4",
+    "durationSeconds": 56.0,
+    "fps": 30.0,
+    "frames": 1680,
+    "bytes": 3146337,
+    "voice": "Microsoft Zira Desktop via Windows SAPI",
+    "music": "Local synthesized low-volume instrumental bed"
+  }
+}
